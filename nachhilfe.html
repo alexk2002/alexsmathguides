@@ -270,7 +270,7 @@
 
     /* Zahlen mit Markerstrich */
     .marker {
-      background: linear-gradient(180deg, transparent 56%, rgba(15,118,110,.20) 56%);
+      background: linear-gradient(180deg, transparent 56%, rgba(250,204,21,.45) 56%);
       padding: 0 4px; border-radius: 2px;
     }
 
@@ -478,7 +478,7 @@
       font-size: 14.5px;
       font-weight: 500;
     }
-    .kurs-promo-list li::before { content: "✓ "; color: #7fe0c8; font-weight: 800; }
+    .kurs-promo-list li::before { content: "✓ "; color: #facc15; font-weight: 800; }
     .kurs-promo-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .kurs-promo .btn-primary { background: #fff; color: var(--primary); }
     .kurs-promo .btn-primary:hover { background: #eaf1f8; }
@@ -632,7 +632,7 @@
     }
     .zustimmung { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 6px 0 22px; }
     .zustimmung a { color: var(--primary); }
-    .pflicht { color: #e53e3e; }
+    .pflicht { color: var(--primary); }
     .buchen-knopf { width: 100%; justify-content: center; padding: 15px 20px; font-size: 16px; }
     .buchen-summe { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
     .buchen-fehler {
@@ -1218,15 +1218,15 @@
           <div id="cf-container">
             <form id="contact-form" novalidate>
               <div class="cf-group">
-                <label for="cf-name">Name <span style="color:#e53e3e;">*</span></label>
+                <label for="cf-name">Name <span style="color:var(--primary);">*</span></label>
                 <input type="text" id="cf-name" name="name" placeholder="Dein Name" required>
               </div>
               <div class="cf-group">
-                <label for="cf-email">E-Mail <span style="color:#e53e3e;">*</span></label>
+                <label for="cf-email">E-Mail <span style="color:var(--primary);">*</span></label>
                 <input type="email" id="cf-email" name="email" placeholder="deine@email.de" required>
               </div>
               <div class="cf-group">
-                <label for="cf-message">Deine Anfrage <span style="color:#e53e3e;">*</span></label>
+                <label for="cf-message">Deine Anfrage <span style="color:var(--primary);">*</span></label>
                 <textarea id="cf-message" name="message" rows="5" placeholder="Worum geht es? Fach, Klasse und was du dir vorstellst." required></textarea>
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px 20px;">
