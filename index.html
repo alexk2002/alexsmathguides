@@ -8,8 +8,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0b2a4a">
-  <title>Online-Nachhilfe im Monatsabo: Mathe, Englisch, Physik, Informatik | alexsmathguides</title>
-  <meta name="description" content="Bessere Noten mit der richtigen Unterstützung: Online-Nachhilfe in Mathe, Englisch, Physik und Informatik mit fester Lehrkraft: 4 oder 8 Stunden im Monat, ab 30 € pro Stunde, monatlich kündbar. Probestunde 19 €. Klasse 5 bis Abitur, direkt online buchbar." />
+  <title>Abi-Bootcamp Mathe 2027: Live in Kleingruppen | alexsmathguides</title>
+  <meta name="description" content="Abi-Bootcamp Mathe 2027: jede Woche 90 Minuten live in einer Kleingruppe mit höchstens 15 Leuten, getrennt nach Grundkurs und Leistungskurs. Online-Kurs inklusive, monatlich kündbar. Early Bird 79 € statt später 99 € im Monat." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -689,6 +689,131 @@
     .kp s { opacity: .55; font-weight: 500; }
     .kp ins { text-decoration: none; color: #facc15; font-weight: 700; }
     .btn-kauf-gross .kp ins { color: inherit; }
+    /* ── Startseite (Uebersicht, 30.11.2026) ── */
+    .st-hero { padding: 64px 0 56px; }
+    .st-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .st-hero h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -.02em; margin: 10px 0 16px; max-width: 17ch; }
+    .st-belege { display: flex; flex-wrap: wrap; gap: 26px; list-style: none; padding: 0; margin: 30px 0 0; }
+    .st-belege li { display: flex; flex-direction: column; }
+    .st-belege b { font-size: 26px; color: var(--primary); letter-spacing: -.02em; }
+    .st-belege span { color: var(--muted); font-size: 14px; }
+    .st-hero-bild { position: relative; }
+    .st-hero-bild img { width: 100%; height: auto; max-width: 560px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 60px rgba(11,42,74,.18); display: block; margin-left: auto; position: relative; }
+    .st-intro { max-width: 62ch; color: var(--muted); margin: 0; }
+    .st-angebote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; align-items: stretch; }
+    .st-angebot { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; position: relative; }
+    .st-angebot--neu { border: 2px solid var(--primary); box-shadow: 0 18px 50px rgba(11,42,74,.13); }
+    .st-angebot .preis-marke { left: 28px; }
+    .st-symbol { display: inline-flex; width: 48px; height: 48px; border-radius: 14px; background: var(--accent); align-items: center; justify-content: center; margin-bottom: 16px; flex: none; }
+    .st-symbol svg { width: 26px; height: 26px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .st-angebot h3 { margin: 0 0 4px; font-size: 21px; }
+    .st-fuer { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .st-angebot > p { font-size: 15.5px; line-height: 1.55; }
+    .st-angebot ul { list-style: none; padding: 0; margin: 4px 0 20px; flex: 1; }
+    .st-angebot ul li { padding-left: 26px; margin-bottom: 8px; position: relative; font-size: 15px; }
+    .st-angebot ul li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 800; }
+    .st-preis { font-size: 30px !important; font-weight: 800; color: var(--primary); margin: 0; letter-spacing: -.02em; }
+    .st-preis s { font-size: 18px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .st-preis span { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .st-zusatz { color: var(--muted); font-size: 13.5px !important; margin: 2px 0 18px; }
+    .st-angebot .btn { width: 100%; justify-content: center; }
+    .st-pdf { margin-top: 26px; display: flex; align-items: center; gap: 16px; background: var(--white); border: 1.5px dashed var(--primary-2); border-radius: 18px; padding: 16px 22px; text-decoration: none; color: var(--text); }
+    .st-pdf .st-symbol { margin: 0; }
+    .st-pfeil { margin-left: auto; font-size: 22px; color: var(--primary); }
+    .st-wahl { display: grid; gap: 14px; margin-top: 22px; max-width: 900px; }
+    .st-wahl-zeile { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+    .st-wahl-zeile:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .st-wahl-zeile .frage { font-size: 16px; line-height: 1.5; }
+    .st-wahl-zeile .antwort { font-weight: 800; color: var(--primary); white-space: nowrap; }
+    @media (max-width: 920px) {
+      .st-hero-grid, .st-angebote { grid-template-columns: 1fr; }
+      .st-hero-bild img { max-width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .st-hero { padding: 36px 0 40px; }
+      .st-wahl-zeile { flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; }
+      .st-pdf { padding: 14px 16px; font-size: 14.5px; }
+    }
+    /* ── Bootcamp (Startseite seit 30.11.2026) ── */
+    .bc-hero { padding: 64px 0 40px; }
+    .bc-hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -.02em; margin: 10px 0 16px; max-width: 18ch; }
+    .bc-lead { font-size: 18px; color: var(--muted); line-height: 1.6; max-width: 58ch; margin: 0 0 22px; }
+    .bc-fakten { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; }
+    .bc-fakten li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14.5px; font-weight: 600; }
+    .bc-earlybird { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; background: #fff7ed; border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px 20px; margin: 0 0 24px; }
+    .bc-earlybird b { color: #b45309; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+    .bc-earlybird span { color: var(--text); font-size: 15px; }
+
+    .bc-preis { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .bc-preis s { color: var(--muted); font-size: 24px; font-weight: 600; }
+    .bc-preis .neu { font-size: 46px; font-weight: 800; color: var(--primary); letter-spacing: -.03em; line-height: 1; }
+    .bc-preis .je { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .bc-kurse { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 22px; }
+    .bc-kurs { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 34px 30px; display: flex; flex-direction: column; }
+    .bc-kurs h3 { margin: 0 0 4px; font-size: 22px; }
+    .bc-kurs .fuer { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+    .bc-kurs .takt { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+    .bc-kurs ul { list-style: none; margin: 0 0 24px; padding: 0; flex: 1; }
+    .bc-kurs ul li { padding-left: 28px; margin-bottom: 11px; position: relative; font-size: 15.5px; line-height: 1.5; }
+    .bc-kurs ul li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 800; }
+    .bc-kurs .btn { width: 100%; justify-content: center; }
+    .bc-plaetze { font-size: 14px; font-weight: 700; color: #b45309; margin: 0 0 14px; min-height: 1.4em; }
+
+    .bc-schritte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 18px; }
+    .bc-schritt { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+    .bc-schritt .nr { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .bc-schritt h3 { margin: 0 0 6px; font-size: 17.5px; }
+    .bc-schritt p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+    .bc-freund { margin-top: 34px; background: var(--primary); color: #fff; border-radius: 22px; padding: 30px 34px; display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; justify-content: space-between; }
+    .bc-freund h3 { color: #fff; margin: 0 0 6px; font-size: 22px; }
+    .bc-freund p { margin: 0; color: rgba(255,255,255,.8); max-width: 60ch; }
+    .bc-freund .betrag { font-size: 40px; font-weight: 800; color: #facc15; white-space: nowrap; }
+
+    .faq { max-width: 62ch; margin-top: 8px; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--primary); font-weight: 700; font-size: 22px; line-height: 1; flex-shrink: 0; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin: 12px 0 0; color: var(--muted); font-size: 15.5px; }
+
+    .buchen-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px; max-width: 760px; }
+    .paket-wahl { border: 0; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .paket-wahl legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; padding: 0; }
+    .paket-option { position: relative; cursor: pointer; }
+    .paket-option input { position: absolute; opacity: 0; }
+    .paket-option > span { display: flex; flex-direction: column; gap: 3px; height: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; transition: border-color .15s, background .15s; }
+    .paket-option small { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+    .paket-option input:checked + span { border-color: var(--primary); background: var(--accent); }
+    .paket-option input:focus-visible + span { outline: 3px solid var(--primary-2); outline-offset: 2px; }
+    .paket-option input:disabled + span { opacity: .5; cursor: not-allowed; }
+    .cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .cf-group label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .cf-group input, .cf-group select { padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 15px; color: var(--text); background: var(--white); outline: none; }
+    .cf-group input:focus, .cf-group select:focus { border-color: var(--primary); }
+    .cf-group .hilfe { color: var(--muted); font-size: 13px; }
+    .buchen-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .zustimmung { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; color: var(--muted); font-size: 14px; line-height: 1.5; margin: 6px 0 22px; }
+    .zustimmung input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--primary); }
+    .zustimmung a { color: var(--primary); }
+    .pflicht { color: #e53e3e; }
+    .buchen-knopf { width: 100%; justify-content: center; padding: 15px 20px; font-size: 16px; }
+    .buchen-summe { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+    .buchen-fehler { background: #fdecec; color: #9b1c1c; border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; font-size: 15px; }
+    .preis-hinweis { max-width: 62ch; margin: 26px 0 0; color: var(--muted); font-size: 15px; }
+
+    @media (max-width: 860px) {
+      .bc-kurse, .bc-schritte { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .paket-wahl, .buchen-raster { grid-template-columns: 1fr; }
+      .buchen-box { padding: 22px 18px; }
+      .bc-freund { padding: 24px 22px; }
+      .bc-lead { font-size: 16px; }
+    }
+    .st-angebote--zwei { grid-template-columns: repeat(2, 1fr); max-width: 900px; }
+    @media (max-width: 920px) { .st-angebote--zwei { grid-template-columns: 1fr; } }
 </style>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aea266d35d474858932bd86a1c5865c4"}'></script>
@@ -714,7 +839,6 @@
 }
 </script>
 <link rel="canonical" href="https://alexsmathguides.de/">
-</head>
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -743,87 +867,195 @@
       </a>
       <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span></span><span></span></button>
       <nav class="nav-links" id="hauptmenue">
-        <a href="index.html" style="color: var(--primary); font-weight: 600;">Nachhilfe</a>
+        <a href="index.html" style="color: var(--primary); font-weight: 600;">Live Abitur Bootcamp 2027</a>
+        <a href="nachhilfe.html">1:1 Nachhilfe</a>
+        <b><a href="abitur-kurs.html">Abitur Kurs</a></b>
         <a href="freebies.html">Kostenlose PDFs</a>
         <a href="tutor-werden.html">Tutor werden</a>
-        <b><a href="abitur-kurs.html">Abitur Kurs</a></b>
         <a href="https://kurs.alexsmathguides.de/login">Login</a>
-        <a class="nav-cta" href="#buchen" data-paket="probestunde">Probestunde buchen</a>
+        <a class="nav-cta" href="#anmelden">Platz sichern</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Online-Nachhilfe mit fester Lehrkraft</span>
-          <h1>Bessere Noten beginnen mit der richtigen Unterstützung.</h1>
-          <p class="hero-lead">Individuelle Online-Nachhilfe, die wirklich weiterhilft. Mit einer festen Lehrkraft, verständlichen Erklärungen und einem Lernplan, der zu deinem Kind passt.</p>
-          <p class="hero-faecher">Mathe &middot; Englisch &middot; Physik &middot; Informatik</p>
-
-          <div class="hero-vorteile">
-            <div class="hero-vorteil"><svg viewBox="0 0 24 24"><path d="M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20c0-3.6 3.3-5.6 7.5-5.6s7.5 2 7.5 5.6"/></svg><b>1:1 Unterricht</b><span>Volle Aufmerksamkeit</span></div>
-            <div class="hero-vorteil"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.8 14.6l2.2 2.1 4.2-4.3"/></svg><b>Feste Lehrkraft</b><span>Kontinuierliche Betreuung</span></div>
-            <div class="hero-vorteil"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M15.5 13.5h2"/></svg><b>Flexibel</b><span>Monatlich kündbar</span></div>
-          </div>
-
-          <p class="hero-preis">Ab 30&nbsp;&euro; pro Stunde</p>
-          <p class="hero-fakten">60 Minuten Einzelunterricht &middot; Online über Zoom &middot; Klasse 5 bis Abitur</p>
-
-          <div class="hero-probe">
-            <b>Erst kennenlernen?</b>
-            <span>Starte mit einer 45-minütigen Probestunde für nur 19&nbsp;&euro;.</span>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#buchen" data-paket="probestunde">Jetzt Probestunde buchen &rarr;</a>
-            <a class="btn-outline" href="#preise">Tarife ansehen</a>
-          </div>
+    <section class="bc-hero">
+      <div class="container st-hero-grid">
+        <div>
+        <span class="eyebrow">Abi-Bootcamp Mathe 2027</span>
+        <h1>Gemeinsam fit fürs Mathe-Abi.</h1>
+        <p class="bc-lead">Jede Woche 90 Minuten live mit einer erfahrenen Lehrkraft, in einer kleinen Gruppe mit höchstens 15 Leuten. Getrennt nach Grundkurs und Leistungskurs, mit Aufgaben im Abi-Format und dem kompletten Online-Kurs zum Wiederholen. Bis zum Abi, monatlich kündbar.</p>
+        <ul class="bc-fakten">
+          <li>Start Mitte Januar 2027</li>
+          <li>4 × 90 Minuten im Monat</li>
+          <li>Max. 15 pro Gruppe</li>
+          <li>Online-Kurs inklusive</li>
+        </ul>
+        <div class="bc-earlybird">
+          <b>Early Bird</b>
+          <span>Wer sich jetzt anmeldet, zahlt <strong>dauerhaft 79&nbsp;&euro;</strong> statt später 99&nbsp;&euro; im Monat.</span>
         </div>
-
-        <div class="hero-visual">
+        <div>
+          <a class="btn btn-primary" href="#kurse">Kurs wählen</a>
+        </div>
+        </div>
+        <div class="st-hero-bild">
           <span class="deko-punkte deko-1"></span>
-          <span class="deko-punkte deko-2"></span>
           <picture>
             <source srcset="img/nachhilfe-hero.webp" type="image/webp">
-            <img src="img/nachhilfe-hero.jpg" width="1400" height="933"
-                 alt="Sch&uuml;lerin bei der Mathe-Nachhilfe online: Laptop mit Videogespr&auml;ch, daneben Block, Lineal und Stifte"
-                 fetchpriority="high" decoding="async">
+            <img src="img/nachhilfe-hero.jpg" width="1400" height="933" alt="Online-Unterricht: Laptop mit Videogespräch, daneben Block, Lineal und Stifte" fetchpriority="high" decoding="async">
           </picture>
         </div>
       </div>
     </section>
 
-    <section class="section" id="warum">
+    <section class="section" id="kurse" style="background: var(--surface);">
       <div class="container">
-        <span class="eyebrow">Warum alexsmathguides</span>
-        <h2>Mehr als nur eine Stunde Nachhilfe.</h2>
-        <div class="grid-2x2">
-          <div class="card">
-            <h3>Eine Lehrkraft, die dein Kind wirklich kennt</h3>
-            <p>Keine ständig wechselnden Gesichter und kein Erklären von vorne. Dein Kind bekommt eine feste Lehrkraft, die seinen Lernstand kennt, Schwächen erkennt und gezielt daran arbeitet.</p>
+        <span class="eyebrow">Zwei Kurse</span>
+        <h2>Grundkurs oder Leistungskurs.</h2>
+        <p style="max-width:62ch; color:var(--muted); margin:0;">Beide Gruppen laufen getrennt, damit Tempo und Aufgaben zu deinem Abi passen. Die Plätze sind auf 15 pro Gruppe begrenzt.</p>
+
+        <div class="bc-kurse">
+          <div class="bc-kurs">
+            <h3>Mathe Grundkurs</h3>
+            <p class="fuer">Für alle mit Mathe als Grundkurs oder grundlegendem Anforderungsniveau.</p>
+            <div class="bc-preis"><s>99&nbsp;&euro;</s><span class="neu">79&nbsp;&euro;</span><span class="je">/ Monat</span></div>
+            <p class="takt">Early-Bird-Preis, dauerhaft. Monatlich kündbar.</p>
+            <ul>
+              <li>4 Live-Einheiten à 90 Minuten im Monat</li>
+              <li>Analysis, Analytische Geometrie und Stochastik auf GK-Niveau</li>
+              <li>Abi-Aufgaben im Prüfungsformat, gemeinsam gerechnet</li>
+              <li>Fragen zwischendurch in der Gruppe</li>
+              <li>Kompletter Online-Kurs inklusive</li>
+            </ul>
+            <p class="bc-plaetze" data-plaetze="gk"></p>
+            <a class="btn btn-secondary" href="#anmelden" data-kurs="gk">Platz im Grundkurs sichern</a>
           </div>
-          <div class="card">
-            <h3>Nicht nur für die nächste Klausur lernen</h3>
-            <p>Mathematische Grundlagen bauen aufeinander auf. Deshalb schließen wir Wissenslücken systematisch, statt nur kurzfristig für die nächste Prüfung zu pauken.</p>
+
+          <div class="bc-kurs">
+            <h3>Mathe Leistungskurs</h3>
+            <p class="fuer">Für alle mit Mathe als Leistungskurs oder erhöhtem Anforderungsniveau.</p>
+            <div class="bc-preis"><s>99&nbsp;&euro;</s><span class="neu">79&nbsp;&euro;</span><span class="je">/ Monat</span></div>
+            <p class="takt">Early-Bird-Preis, dauerhaft. Monatlich kündbar.</p>
+            <ul>
+              <li>4 Live-Einheiten à 90 Minuten im Monat</li>
+              <li>Analysis, Analytische Geometrie und Stochastik auf LK-Niveau</li>
+              <li>Abi-Aufgaben im Prüfungsformat, gemeinsam gerechnet</li>
+              <li>Fragen zwischendurch in der Gruppe</li>
+              <li>Kompletter Online-Kurs inklusive</li>
+            </ul>
+            <p class="bc-plaetze" data-plaetze="lk"></p>
+            <a class="btn btn-primary" href="#anmelden" data-kurs="lk">Platz im Leistungskurs sichern</a>
           </div>
-          <div class="card">
-            <h3>Entlastung für Eltern und Schüler</h3>
-            <p>Du musst nicht ständig nach neuen Nachhilfelehrern suchen oder dich um die Organisation kümmern. Wir finden die passende Lehrkraft, und die Termine stimmt ihr direkt miteinander ab.</p>
+        </div>
+
+        <div class="bc-freund">
+          <div>
+            <h3>Bring einen Freund mit.</h3>
+            <p>Gib bei der Anmeldung die E-Mail-Adresse deines Freundes an. Sobald ihr beide angemeldet seid, bekommt jeder von euch 10&nbsp;&euro; vom ersten Monat zurück.</p>
           </div>
-          <div class="card">
-            <h3>Flexibel bleiben</h3>
-            <p>Feste monatliche Stunden, transparente Preise und keine langfristige Vertragsbindung. Wenn die Unterstützung nicht mehr benötigt wird, kannst du monatlich kündigen.</p>
+          <div class="betrag">−10&nbsp;&euro;</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">So läuft es</span>
+        <h2>Vier Schritte bis zum Abi.</h2>
+        <div class="bc-schritte">
+          <div class="bc-schritt">
+            <span class="nr">1</span>
+            <h3>Platz sichern</h3>
+            <p>Du meldest dich an und zahlst den ersten Kursmonat. Damit ist dein Platz und dein Early-Bird-Preis fest.</p>
+          </div>
+          <div class="bc-schritt">
+            <span class="nr">2</span>
+            <h3>Schon jetzt wiederholen</h3>
+            <p>Direkt nach der Anmeldung bekommst du Zugang zum Online-Kurs und kannst die Grundlagen in deinem Tempo auffrischen.</p>
+          </div>
+          <div class="bc-schritt">
+            <span class="nr">3</span>
+            <h3>Jede Woche live</h3>
+            <p>Ab Mitte Januar trefft ihr euch einmal pro Woche für 90 Minuten über Zoom und rechnet Abi-Aufgaben zusammen.</p>
+          </div>
+          <div class="bc-schritt">
+            <span class="nr">4</span>
+            <h3>Bis zur Prüfung</h3>
+            <p>Das Bootcamp läuft bis zu deinem Abi. Danach kündigst du mit zwei Klicks, ganz ohne Mindestlaufzeit.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Ueber mich -->
-    <section class="section" id="ueber-mich" style="background: var(--surface);">
+    <section class="section" id="anmelden" style="background: var(--surface);">
+      <div class="container">
+        <span class="eyebrow">Anmelden</span>
+        <h2>In zwei Minuten dabei.</h2>
+        <p style="max-width:62ch; color:var(--muted); margin:0 0 28px;">Danach geht es zur sicheren Bezahlung bei Stripe: Karte, Lastschrift, Klarna, Apple Pay oder Amazon Pay. Heute zahlst du den ersten Kursmonat, die nächste Abbuchung ist erst einen Monat nach dem Start.</p>
+
+        <div class="buchen-box">
+          <form id="buchen-form" method="post" action="https://kurs.alexsmathguides.de/bootcamp/buchen">
+            <p id="buchen-fehler" class="buchen-fehler" role="alert" hidden></p>
+
+            <fieldset class="paket-wahl">
+              <legend>Welcher Kurs?</legend>
+              <label class="paket-option">
+                <input type="radio" name="kurs" value="gk">
+                <span><b>Grundkurs</b><small>79&nbsp;&euro; im Monat (Early Bird)</small></span>
+              </label>
+              <label class="paket-option">
+                <input type="radio" name="kurs" value="lk" checked>
+                <span><b>Leistungskurs</b><small>79&nbsp;&euro; im Monat (Early Bird)</small></span>
+              </label>
+            </fieldset>
+
+            <div class="buchen-raster">
+              <div class="cf-group">
+                <label for="b-schueler">Name der Schülerin / des Schülers <span class="pflicht">*</span></label>
+                <input type="text" id="b-schueler" name="schueler" maxlength="100" required autocomplete="name">
+              </div>
+              <div class="cf-group">
+                <label for="b-land">Bundesland <span class="pflicht">*</span></label>
+                <select id="b-land" name="bundesland" required>
+                  <option value="" selected disabled>Bitte wählen</option>
+                  <option>Baden-Württemberg</option><option>Bayern</option><option>Berlin</option>
+                  <option>Brandenburg</option><option>Bremen</option><option>Hamburg</option>
+                  <option>Hessen</option><option>Mecklenburg-Vorpommern</option><option>Niedersachsen</option>
+                  <option>Nordrhein-Westfalen</option><option>Rheinland-Pfalz</option><option>Saarland</option>
+                  <option>Sachsen</option><option>Sachsen-Anhalt</option><option>Schleswig-Holstein</option>
+                  <option>Thüringen</option>
+                </select>
+              </div>
+              <div class="cf-group">
+                <label for="b-telefon">Telefon (für kurzfristige Infos)</label>
+                <input type="tel" id="b-telefon" name="telefon" maxlength="40" autocomplete="tel">
+              </div>
+              <div class="cf-group">
+                <label for="b-freund">E-Mail deines Freundes (optional)</label>
+                <input type="email" id="b-freund" name="freund_email" maxlength="120" autocomplete="off">
+                <span class="hilfe">Meldet er sich auch an, bekommt ihr beide 10&nbsp;&euro; zurück.</span>
+              </div>
+            </div>
+
+            <label class="zustimmung">
+              <input type="checkbox" name="beginn" value="1" required>
+              <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und möchte,
+              dass der Kurs schon vor Ende der Widerrufsfrist beginnt, falls er in diese Zeit fällt.
+              Mir ist bekannt, dass ich bei einem Widerruf die bis dahin gegebenen Einheiten anteilig
+              bezahle (<a href="widerruf.html" target="_blank">Widerrufsbelehrung</a>).</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary buchen-knopf">Weiter zur Bezahlung</button>
+            <p class="buchen-summe" id="buchen-summe"></p>
+          </form>
+        </div>
+        <p class="preis-hinweis">Bei Minderjährigen meldet bitte ein Elternteil an. Fragen vorher?
+        <a href="https://wa.me/4915233954481" target="_blank" rel="noopener">Schreib mir per WhatsApp.</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="ueber-mich" >
       <div class="container ueber">
         <div class="handy">
           <div class="handy-koerper">
@@ -878,368 +1110,80 @@
       </div>
     </section>
 
-    <section class="section" id="ablauf">
+    <section class="section" id="angebote" style="background: var(--surface);">
       <div class="container">
-        <span class="eyebrow">So läuft es ab</span>
-        <h2>In 3 Schritten zur passenden Nachhilfe.</h2>
-
-        <div class="ablauf ablauf-3">
-          <div class="ablauf-schritt">
-            <div>
-              <h3>Probestunde oder Tarif auswählen</h3>
-              <p>Buche direkt online und teile uns mit, welches Fach, welche Klassenstufe und welche Themen Unterstützung benötigen.</p>
-            </div>
-          </div>
-          <div class="ablauf-schritt">
-            <div>
-              <h3>Wir finden die passende Lehrkraft</h3>
-              <p>Ich prüfe deine Angaben persönlich und suche eine Lehrkraft aus unserem Team, die fachlich und menschlich zu deinem Kind passt. Innerhalb von 24 Stunden melde ich mich bei dir.</p>
-            </div>
-          </div>
-          <div class="ablauf-schritt">
-            <div>
-              <h3>Gemeinsam bessere Ergebnisse erzielen</h3>
-              <p>Ihr vereinbart eure Termine direkt miteinander. Der Unterricht findet bequem online über Zoom statt, mit digitalem Whiteboard und individuellen Übungen.</p>
-            </div>
-          </div>
+        <span class="eyebrow">Weitere Angebote</span>
+        <h2>Lieber allein oder ganz persönlich?</h2>
+        <div class="st-angebote st-angebote--zwei">
+          <article class="st-angebot">
+            <div class="st-symbol"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M21 20c0-2.6-1.6-4.6-4-5.3"/></svg></div>
+            <h3>1:1 Nachhilfe</h3>
+            <p class="st-fuer">Mathe, Englisch, Physik, Informatik · Klasse 5 bis Abitur</p>
+            <p>Eine feste Lehrkraft nur für dich, 4 oder 8 Stunden im Monat, online über Zoom und monatlich kündbar.</p>
+            <p class="st-preis">ab 30&nbsp;&euro; <span>pro Stunde</span></p>
+            <p class="st-zusatz">Probestunde für 19&nbsp;&euro;</p>
+            <a class="btn btn-secondary" href="nachhilfe.html">Zur Nachhilfe</a>
+          </article>
+          <article class="st-angebot">
+            <div class="st-symbol"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+            <h3>Abitur Kurs</h3>
+            <p class="st-fuer">Mathe-Abi · zum Selbstlernen</p>
+            <p>Der komplette Abistoff als Online-Kurs: 10 Welten mit 69 Lektionen, Erklärvideos, Quizzes und 5 Probeklausuren. Auch als App, offline nutzbar.</p>
+            <p class="st-preis">49&nbsp;&euro; <span>einmalig</span></p>
+            <p class="st-zusatz">Gratis testen, lebenslanger Zugriff</p>
+            <a class="btn btn-secondary" href="abitur-kurs.html">Zum Kurs</a>
+          </article>
         </div>
-        <p class="ablauf-garantie">Und wenn es menschlich nicht passt? Kein Problem. Wir finden eine andere Lehrkraft, ohne zusätzliche Kosten.</p>
+        <a class="st-pdf" href="freebies.html">
+          <span class="st-symbol"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></span>
+          <span><b>Erst mal reinschnuppern?</b> Hol dir die kostenlosen Lern-PDFs fürs Mathe-Abi.</span>
+          <span class="st-pfeil">&rarr;</span>
+        </a>
       </div>
     </section>
 
-    <section class="section" id="leistungen" style="background: var(--surface);">
-      <div class="container">
-        <span class="eyebrow">In jedem Tarif</span>
-        <h2>Individuelle Betreuung statt Unterricht von der Stange.</h2>
-
-        <div class="leistungen">
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20c0-3.6 3.3-5.6 7.5-5.6s7.5 2 7.5 5.6"/></svg></div>
-            <h3>Deine feste Lehrkraft</h3>
-            <p>Eine Person, die den Lernstand kennt, Fortschritte verfolgt und gezielt an den Schwächen arbeitet.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 21h8M12 16.5V21"/><path d="M8 9h8M8 12.5h5"/></svg></div>
-            <h3>100&nbsp;% Einzelunterricht</h3>
-            <p>Keine Gruppen und keine Ablenkung. Die gesamte Unterrichtszeit gehört deinem Kind.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></div>
-            <h3>Volle 60 Minuten</h3>
-            <p>Genug Zeit, um Fragen zu klären, Aufgaben gemeinsam zu lösen und Inhalte wirklich zu verstehen.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M9 8h6M9 11.5h4"/></svg></div>
-            <h3>Vier wichtige Schulfächer</h3>
-            <p>Mathematik, Englisch, Physik und Informatik, von Klasse 5 bis zum Abitur, einschließlich Grund- und Leistungskurs.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.8 14.6l2.2 2.1 4.2-4.3"/></svg></div>
-            <h3>Flexibel bei Terminen</h3>
-            <p>Nachmittags, abends oder am Wochenende. Die Termine vereinbart ihr direkt mit eurer Lehrkraft.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
-            <h3>Faire Ausfallregelung</h3>
-            <p>Bei einer Absage mindestens 24 Stunden vorher wird die Stunde nachgeholt. Sagt die Lehrkraft ab, wird ebenfalls nachgeholt.</p>
-          </div>
-          <div class="leistung">
-            <div class="leistung-symbol"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6z"/><path d="M9.2 12.2l2 2 3.6-3.9"/></svg></div>
-            <h3>Keine langfristige Bindung</h3>
-            <p>Monatlich kündbar und ohne Mindestlaufzeit. Du entscheidest, wie lange dein Kind Unterstützung benötigt.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Preise -->
-    <section class="section" id="preise">
-      <div class="container">
-        <span class="eyebrow">Preise</span>
-        <h2>Der passende Tarif für jeden Lernbedarf.</h2>
-        <p style="max-width:62ch; color:var(--muted); margin:0 0 22px;">Alle Preise für 60 Minuten Einzelunterricht, alle Tarife monatlich kündbar. Abiturvorbereitung kostet zusätzlich 5&nbsp;&euro; pro Stunde.</p>
-
-        <label class="abi-schalter">
-          <input type="checkbox" id="abi-schalter">
-          <span class="abi-schalter-knopf" aria-hidden="true"></span>
-          <span>Abiturvorbereitung <span class="abi-schalter-plus">(+5&nbsp;&euro; pro Stunde)</span></span>
-        </label>
-
-        <div class="preise">
-          <div class="preis">
-            <h3>Basic</h3>
-            <div class="umfang">4 Stunden im Monat</div>
-            <div class="betrag"><span data-preis="basic-stunde">35</span>&nbsp;&euro;<span class="je">/ Stunde</span></div>
-            <div class="takt"><span data-preis="basic-monat">140</span>&nbsp;&euro; im Monat, monatlich kündbar</div>
-            <ul>
-              <li>Eine Stunde pro Woche</li>
-              <li>Feste Lehrkraft</li>
-              <li>Termine frei vereinbar</li>
-              <li>Für regelmäßige Unterstützung und kontinuierliche Begleitung im Schuljahr</li>
-            </ul>
-            <a class="btn btn-secondary" href="#buchen" data-paket="basic">Basic buchen</a>
-          </div>
-
-          <div class="preis preis--empfohlen">
-            <span class="preis-marke">Meine Empfehlung</span>
-            <h3>Intensiv</h3>
-            <div class="umfang">8 Stunden im Monat</div>
-            <div class="betrag"><span data-preis="intensiv-stunde">30</span>&nbsp;&euro;<span class="je">/ Stunde</span></div>
-            <div class="takt"><span data-preis="intensiv-monat">240</span>&nbsp;&euro; im Monat, monatlich kündbar</div>
-            <ul>
-              <li>Zwei Stunden pro Woche</li>
-              <li>Feste Lehrkraft</li>
-              <li>Termine frei vereinbar</li>
-              <li>Ideal, um größere Wissenslücken systematisch zu schließen und sich intensiv auf Prüfungen vorzubereiten</li>
-            </ul>
-            <a class="btn btn-primary" href="#buchen" data-paket="intensiv">Intensiv buchen</a>
-          </div>
-
-          <div class="preis">
-            <h3>Individuell</h3>
-            <div class="umfang">Dein eigener Plan</div>
-            <div class="betrag">auf Anfrage</div>
-            <div class="takt">nach Absprache</div>
-            <ul>
-              <li>Mehr als 8 Stunden im Monat</li>
-              <li>Gruppenunterricht mit Freunden</li>
-              <li>Intensivwochen vor einer Prüfung</li>
-              <li>Alles andere, was du brauchst</li>
-            </ul>
-            <a class="btn btn-secondary" href="#kontakt">Anfrage schreiben</a>
-          </div>
-        </div>
-
-        <div class="probe-band">
-          <div>
-            <h3>Erst kennenlernen, dann entscheiden.</h3>
-            <p>Die Probestunde dauert 45&nbsp;Minuten und kostet <b>19&nbsp;&euro;</b>, einmal pro Schülerin oder Schüler. Danach entscheidest du in Ruhe, ob und mit welchem Tarif es weitergeht.</p>
-          </div>
-          <a class="btn btn-primary" href="#buchen" data-paket="probestunde" style="white-space:nowrap;">Probestunde buchen</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
     <section class="section" id="fragen">
       <div class="container">
         <span class="eyebrow">Häufige Fragen</span>
-        <h2>Häufige Fragen zur Online-Nachhilfe.</h2>
-
+        <h2>Fragen zum Abi-Bootcamp.</h2>
         <div class="faq">
           <details>
-            <summary>Wie schnell kann mein Kind mit der Nachhilfe beginnen?</summary>
-            <p>In der Regel melde ich mich innerhalb von 24 Stunden nach der Buchung. Ich suche eine passende Lehrkraft aus und stelle den Kontakt her. Den ersten Termin vereinbart ihr anschließend direkt miteinander.</p>
+            <summary>Wann startet das Bootcamp und wann sind die Termine?</summary>
+            <p>Los geht es Mitte Januar 2027. Jede Gruppe trifft sich einmal pro Woche zu einem festen Termin am Nachmittag oder frühen Abend. Die genauen Termine bekommst du rechtzeitig vor dem Start per E-Mail.</p>
           </details>
           <details>
-            <summary>Wer unterrichtet mein Kind?</summary>
-            <p>Unser Team besteht aus Studierenden, die ihre Unterrichtsfächer sehr gut beherrschen und die schulischen Anforderungen aus eigener Erfahrung kennen. Ich wähle für jede Anfrage persönlich eine passende Lehrkraft aus.</p>
+            <summary>Wer unterrichtet?</summary>
+            <p>Eine erfahrene Lehrkraft aus meinem Team, die die Abi-Anforderungen genau kennt und Mathe verständlich erklärt. Die Inhalte und Aufgaben stelle ich selbst zusammen.</p>
           </details>
           <details>
-            <summary>Was passiert, wenn die Chemie nicht stimmt?</summary>
-            <p>Das ist kein Problem. Wenn dein Kind mit der Lehrkraft nicht zurechtkommt, finden wir eine andere. Ohne zusätzliche Kosten.</p>
+            <summary>Wie läuft eine Einheit ab?</summary>
+            <p>Die Einheiten finden über Zoom statt und dauern 90 Minuten. Ihr wiederholt ein Thema, rechnet Abi-Aufgaben zusammen und klärt eure Fragen. Weil die Gruppe klein ist, kommt jeder zu Wort.</p>
           </details>
           <details>
-            <summary>Muss ich mich langfristig binden?</summary>
-            <p>Nein. Alle Tarife sind monatlich kündbar und haben keine Mindestlaufzeit. Du kannst die Nachhilfe so lange nutzen, wie sie benötigt wird.</p>
+            <summary>Was bedeutet Early Bird?</summary>
+            <p>Wer sich jetzt anmeldet, zahlt 79&nbsp;&euro; im Monat, und zwar so lange, wie das Abo läuft. Später kostet das Bootcamp 99&nbsp;&euro; im Monat.</p>
           </details>
           <details>
-            <summary>Kann ich erst einmal ausprobieren, ob die Nachhilfe passt?</summary>
-            <p>Ja! Dafür gibt es die 45-minütige Probestunde für einmalig 19&nbsp;&euro;. Sie verlängert sich nicht. Danach entscheidet ihr ganz in Ruhe, ob und mit welchem Tarif es weitergeht.</p>
+            <summary>Wann wird abgebucht?</summary>
+            <p>Bei der Anmeldung zahlst du den ersten Kursmonat. Die nächste Abbuchung ist erst einen Monat nach dem Start, danach monatlich. Du zahlst also nichts für die Zeit vor dem Start.</p>
           </details>
           <details>
-            <summary>Wie funktioniert der Online-Unterricht?</summary>
-            <p>Der Unterricht findet über Zoom statt. Mit einem digitalen Whiteboard werden Aufgaben gemeinsam bearbeitet, Lösungswege erklärt und Notizen festgehalten.</p>
+            <summary>Wie funktioniert der Freundes-Rabatt?</summary>
+            <p>Gib bei der Anmeldung die E-Mail-Adresse deines Freundes an. Sobald ihr beide angemeldet seid, bekommt jeder von euch automatisch 10&nbsp;&euro; vom ersten Monat zurück. Es reicht, wenn einer von euch den anderen angibt.</p>
           </details>
           <details>
-            <summary>Was passiert, wenn eine Stunde ausfällt?</summary>
-            <p>Bei einer Absage mindestens 24 Stunden im Voraus wird die Stunde nachgeholt, spätestens bis zum Ende des Folgemonats. Spätere Absagen und verpasste Termine verfallen, außer bei Krankheit: Dann reicht eine kurze Nachricht. Sagt die Lehrkraft ab, wird die Stunde immer nachgeholt.</p>
-          </details>
-          <details>
-            <summary>Ist die Nachhilfe auch für die Abiturvorbereitung geeignet?</summary>
-            <p>Ja! Für die Abiturvorbereitung brauchst du eine Lehrkraft, die die Prüfungsformate und Anforderungen deines Bundeslands kennt. Deshalb kommen 5&nbsp;&euro; pro Stunde dazu: Basic kostet dann 160&nbsp;&euro;, Intensiv 280&nbsp;&euro; im Monat.</p>
-          </details>
-          <details>
-            <summary>Wie erfolgt die Bezahlung?</summary>
-            <p>Die Zahlung erfolgt monatlich im Voraus über Stripe. Du kannst unter anderem mit Karte, SEPA-Lastschrift, Klarna, Apple Pay oder Amazon Pay bezahlen. Die Rechnung bekommst du automatisch per E-Mail.</p>
+            <summary>Was passiert, wenn ich eine Einheit verpasse?</summary>
+            <p>Kein Problem. Die Inhalte findest du auch im Online-Kurs, und deine Fragen kannst du jederzeit in der Gruppe stellen.</p>
           </details>
           <details>
             <summary>Wie kündige ich?</summary>
-            <p>Mit zwei Klicks im Kundenportal, der Link steht in deiner Buchungsbestätigung und auf der Seite <a href="kuendigen.html">Verträge kündigen</a>. Die Kündigung gilt zum Ende des laufenden Abrechnungsmonats, bis dahin laufen deine Stunden normal weiter.</p>
+            <p>Mit zwei Klicks im Kundenportal, der Link steht in deiner Anmeldebestätigung und auf der Seite <a href="kuendigen.html">Verträge kündigen</a>. Die Kündigung gilt zum Ende des laufenden Abrechnungsmonats. Eine Mindestlaufzeit gibt es nicht.</p>
+          </details>
+          <details>
+            <summary>Was, wenn die Gruppe voll ist?</summary>
+            <p>Jede Gruppe hat höchstens 15 Plätze. Ist sie voll, schreib mir per WhatsApp. Bei genug Nachfrage öffne ich eine weitere Gruppe.</p>
           </details>
         </div>
-      </div>
-    </section>
-
-    <!-- Buchen -->
-    <section class="section" id="buchen" style="background: var(--surface);">
-      <div class="container">
-        <span class="eyebrow">Buchen</span>
-        <h2>In zwei Minuten gebucht.</h2>
-        <p style="max-width:62ch; color:var(--muted); margin:0 0 28px;">Ein paar Angaben,
-        damit ich die passende Lehrkraft finde. Danach geht es zur sicheren Bezahlung
-        bei Stripe: Karte, Lastschrift, Klarna, Apple Pay oder Amazon Pay.</p>
-
-        <div class="buchen-box">
-          <form id="buchen-form" method="post" action="https://kurs.alexsmathguides.de/nachhilfe/buchen">
-            <p id="buchen-fehler" class="buchen-fehler" role="alert" hidden></p>
-
-            <fieldset class="paket-wahl">
-              <legend>Was möchtest du buchen?</legend>
-              <label class="paket-option">
-                <input type="radio" name="paket" value="probestunde">
-                <span><b>Probestunde</b><small>45 Minuten, einmalig 19&nbsp;&euro;</small></span>
-              </label>
-              <label class="paket-option">
-                <input type="radio" name="paket" value="basic" checked>
-                <span><b>Basic</b><small>4 Stunden im Monat, <span data-preis="basic-monat">140</span>&nbsp;&euro; monatlich</small></span>
-              </label>
-              <label class="paket-option">
-                <input type="radio" name="paket" value="intensiv">
-                <span><b>Intensiv</b><small>8 Stunden im Monat, <span data-preis="intensiv-monat">240</span>&nbsp;&euro; monatlich</small></span>
-              </label>
-            </fieldset>
-
-            <label class="abi-zeile" id="abi-zeile">
-              <input type="checkbox" name="abitur" value="1" id="abi-form">
-              <span>Abiturvorbereitung (+5&nbsp;&euro; pro Stunde)</span>
-            </label>
-
-            <div class="buchen-raster">
-              <div class="cf-group">
-                <label for="b-schueler">Name der Schülerin / des Schülers <span class="pflicht">*</span></label>
-                <input type="text" id="b-schueler" name="schueler" maxlength="100" required autocomplete="name">
-              </div>
-              <div class="cf-group">
-                <label for="b-telefon">Telefon (am besten eines Elternteils) <span class="pflicht">*</span></label>
-                <input type="tel" id="b-telefon" name="telefon" maxlength="40" required autocomplete="tel">
-              </div>
-              <div class="cf-group">
-                <label for="b-fach">Fach <span class="pflicht">*</span></label>
-                <select id="b-fach" name="fach" required>
-                  <option value="Mathe">Mathe</option>
-                  <option value="Englisch">Englisch</option>
-                  <option value="Physik">Physik</option>
-                  <option value="Informatik">Informatik</option>
-                </select>
-              </div>
-              <div class="cf-group">
-                <label for="b-klasse">Klasse <span class="pflicht">*</span></label>
-                <select id="b-klasse" name="klasse" required>
-                  <option value="" selected disabled>Bitte wählen</option>
-                  <option>5</option><option>6</option><option>7</option><option>8</option>
-                  <option>9</option><option>10</option><option>11</option><option>12</option>
-                  <option>13</option><option>Berufsschule</option><option>Studium</option>
-                </select>
-              </div>
-            </div>
-            <div class="cf-group">
-              <label for="b-wunsch">Thema und Wunschzeiten</label>
-              <textarea id="b-wunsch" name="wunschzeiten" rows="3" maxlength="400" placeholder="z. B. Vektoren, Klausur am 12.12., gerne Montag oder Mittwoch ab 16 Uhr"></textarea>
-            </div>
-
-            <label class="zustimmung">
-              <input type="checkbox" name="beginn" value="1" required>
-              <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und möchte,
-              dass der Unterricht schon vor Ende der Widerrufsfrist beginnt. Mir ist bekannt,
-              dass ich bei einem Widerruf die bis dahin gegebenen Stunden anteilig bezahle
-              (<a href="widerruf.html" target="_blank">Widerrufsbelehrung</a>).</span>
-            </label>
-
-            <button type="submit" class="btn btn-primary buchen-knopf">Weiter zur Bezahlung</button>
-            <p class="buchen-summe" id="buchen-summe"></p>
-          </form>
-        </div>
-        <p class="preis-hinweis">Bei Minderjährigen bucht bitte ein Elternteil. Fragen vorher?
-        <a href="https://wa.me/4915233954481" target="_blank" rel="noopener">Schreib mir per WhatsApp.</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="abitur-kurs-promo">
-      <div class="container">
-        <div class="kurs-promo">
-          <div class="kurs-promo-copy">
-            <span class="eyebrow">Der Abitur-Kurs</span>
-            <h2>Du möchtest lieber selbstständig für dein Mathe-Abi lernen?</h2>
-            <p><b>Dein kompletter Mathe-Abiturstoff, jederzeit und überall.</b> Mit dem interaktiven Online-Abiturkurs bereitest du dich in deinem eigenen Tempo auf die Prüfung vor. Verständliche Erklärvideos, interaktive Übungen und realistische Probeklausuren begleiten dich durch die gesamte Oberstufe.</p>
-            <ul class="kurs-promo-list">
-              <li>10 Themenwelten mit 69 Lektionen</li>
-              <li>Quizfragen mit direktem Feedback</li>
-              <li>Interaktive Mini-Games und Lernkarte</li>
-              <li>Klausursimulator zur Prüfungsvorbereitung</li>
-              <li>Einmal zahlen, dauerhaft Zugriff</li>
-            </ul>
-            <p><b>Ideal, wenn du flexibel und eigenständig lernen möchtest.</b></p>
-            <div class="kurs-promo-actions">
-              <a class="btn btn-primary" href="abitur-kurs.html">Jetzt Abiturkurs entdecken &rarr;</a>
-              <a class="kurs-promo-link" href="abitur-kurs.html#preis"><data class="kp" value="49">49&nbsp;&euro;</data> einmalig, kein Abo</a>
-            </div>
-          </div>
-          <div class="kurs-promo-shots">
-            <img class="shot-main" src="img/screenshots/screenshot-karte.png" alt="Interaktive Lernkarte des Abitur Kurses" loading="lazy">
-            <img src="img/screenshots/screenshot-lektion.png" alt="Lektionsseite mit Video und Beispielaufgabe" loading="lazy">
-            <img src="img/screenshots/screenshot-minigame.png" alt="Mini-Game in einer Lektion" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Abschluss -->
-    <section class="section" id="abschluss">
-      <div class="container">
-        <div class="abschluss-band">
-          <h2>Mathe verstehen. Selbstvertrauen gewinnen. Bessere Noten schreiben.</h2>
-          <p>Persönliche Online-Nachhilfe mit fester Lehrkraft. Individuell, verständlich und flexibel. Für Schülerinnen und Schüler der Klassen 5 bis 13 und Eltern, die sich eine zuverlässige Unterstützung wünschen.</p>
-          <a class="btn btn-primary" href="#buchen" data-paket="probestunde">Jetzt Probestunde buchen &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="kontakt">
-      <div class="container split" style="position:relative">
-        <div>
-          <span class="eyebrow">Kontakt</span>
-          <h2>Fragen oder etwas Individuelles?</h2>
-          <p>Mehr Stunden, Gruppenunterricht, eine Intensivwoche vor der Prüfung oder einfach eine Frage vor der Buchung: Schreib mir über das Formular oder per WhatsApp. Ich melde mich meist noch am selben Tag.</p>
-          <p style="margin-top: 18px; font-weight: 600;">Kontakt per WhatsApp:</p>
-          <p>
-            <a class="btn btn-primary" href="https://wa.me/4915233954481" target="_blank" rel="noopener noreferrer">
-              Chat in WhatsApp öffnen
-            </a>
-          </p>
-        </div>
-
-        <!-- Formspree Kontaktformular -->
-        <div class="geo-ecke geo-ecke--kante contact-form-box">
-          <img class="geo-figur" src="img/geo.svg" alt="" aria-hidden="true" />
-
-          <div id="cf-container">
-            <form id="contact-form" novalidate>
-              <div class="cf-group">
-                <label for="cf-name">Name <span style="color:#e53e3e;">*</span></label>
-                <input type="text" id="cf-name" name="name" placeholder="Dein Name" required>
-              </div>
-              <div class="cf-group">
-                <label for="cf-email">E-Mail <span style="color:#e53e3e;">*</span></label>
-                <input type="email" id="cf-email" name="email" placeholder="deine@email.de" required>
-              </div>
-              <div class="cf-group">
-                <label for="cf-message">Deine Anfrage <span style="color:#e53e3e;">*</span></label>
-                <textarea id="cf-message" name="message" rows="5" placeholder="Worum geht es? Fach, Klasse und was du dir vorstellst." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px 20px;">
-                Abschicken
-              </button>
-              <p id="cf-error" style="display:none; color:#e53e3e; font-size:14px; margin-top:10px; text-align:center;"></p>
-            </form>
-          </div>
-          <div class="cf-success" id="cf-success">
-            <div class="cf-success-icon">✅</div>
-            <h3>Nachricht erhalten!</h3>
-            <p>Danke, ich melde mich so schnell wie möglich bei dir.</p>
-          </div>
-        </div>
-
       </div>
     </section>
   </main>
@@ -1264,322 +1208,79 @@
   </footer>
 
   <script>
-    const contactForm = document.getElementById('contact-form');
-    const cfError = document.getElementById('cf-error');
-
-    contactForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      cfError.style.display = 'none';
-
-      const name  = document.getElementById('cf-name').value.trim();
-      const email = document.getElementById('cf-email').value.trim();
-      const text  = document.getElementById('cf-message').value.trim();
-
-      if (!name) {
-        cfError.textContent = 'Bitte gib deinen Namen ein.';
-        cfError.style.display = 'block'; return;
-      }
-      if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        cfError.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.';
-        cfError.style.display = 'block'; return;
-      }
-      if (!text) {
-        cfError.textContent = 'Bitte schreib kurz, worum es geht.';
-        cfError.style.display = 'block'; return;
-      }
-
-      const btn = contactForm.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Wird gesendet…';
-
-      try {
-        const res = await fetch('https://formspree.io/f/xgojzroz', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            message: text
-          })
-        });
-
-        if (res.ok) {
-          document.getElementById('cf-container').style.display = 'none';
-          document.getElementById('cf-success').style.display = 'block';
-        } else {
-          throw new Error();
-        }
-      } catch(err) {
-        cfError.textContent = 'Etwas hat nicht geklappt. Schreib mir direkt per WhatsApp.';
-        cfError.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Abschicken';
-      }
-    });
-  </script>
-
-  <script>
-    // Erste Mathe-Abiturpruefungen 2027. Die Termine unterscheiden sich je
-    // Bundesland, das hier ist ein realistischer fruehester Termin.
+    // Alte Links auf die Nachhilfe-Abschnitte der frueheren Startseite (Bio, Mails,
+    // Stripe-Abbruch, Fehlermeldungen des Kursservers) landen auf der Nachhilfe-Seite.
+    // (#fragen und #anmelden gehoeren dem Bootcamp und bleiben hier.)
     (function () {
-      const ZIEL = new Date('2027-04-19T08:00:00+02:00').getTime();
-      const feld = document.getElementById('abi-uhr');
-      if (!feld) return;
-
-      const zwei = n => String(n).padStart(2, '0');
-
-      function tick() {
-        const rest = ZIEL - Date.now();
-        if (rest <= 0) {
-          feld.parentElement.textContent = 'Viel Erfolg bei den Prüfungen!';
-          return;
-        }
-        const tage = Math.floor(rest / 86400000);
-        const std  = Math.floor(rest / 3600000) % 24;
-        const min  = Math.floor(rest / 60000) % 60;
-        const sek  = Math.floor(rest / 1000) % 60;
-        feld.textContent = tage + ' Tage, ' + zwei(std) + ':' + zwei(min) + ':' + zwei(sek);
-      }
-
-      tick();
-      setInterval(tick, 1000);
-    })();
-  </script>
-
-  <script>
-    // Formel-Hintergrund: Maske mit Loechern dort, wo Text oder Bilder stehen.
-    (function () {
-      var LUFT = 24;      // Abstand um jeden Textkasten
-      var WEICH = 26;     // weicher Rand, damit keine harten Kanten entstehen
-      // Auf dem Handy fuellt Text fast die ganze Breite. Mit demselben Abstand wie
-      // am Rechner bliebe von der Kachel kaum etwas stehen, und das Wenige waeren
-      // angeschnittene Reste. Enger gefasst ueberleben ganze Formeln in den Luecken
-      // zwischen den Bloecken -- und genau die sollen zu sehen sein.
-      function masseSetzen() {
-        var schmal = window.innerWidth <= 620;
-        LUFT  = schmal ? 9  : 24;
-        WEICH = schmal ? 13 : 26;
-      }
-      var SKALA = 0.5;    // Maske in halber Aufloesung, das reicht voellig
-
-      function kaestenIn(abschnitt) {
-        var aus = [];
-        var alle = abschnitt.querySelectorAll('*');
-        for (var i = 0; i < alle.length; i++) {
-          var el = alle[i];
-          var cs = getComputedStyle(el);
-          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-          for (var j = 0; j < el.childNodes.length; j++) {
-            var n = el.childNodes[j];
-            if (n.nodeType !== 3 || !n.textContent.trim()) continue;
-            var rg = document.createRange();
-            rg.selectNodeContents(n);
-            var zeilen = rg.getClientRects();
-            for (var k = 0; k < zeilen.length; k++) {
-              if (zeilen[k].width > 2 && zeilen[k].height > 2) aus.push(zeilen[k]);
-            }
-          }
-          if (/^(IMG|SVG|VIDEO|CANVAS|INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName)) {
-            var r = el.getBoundingClientRect();
-            if (r.width > 2 && r.height > 2) aus.push(r);
-          }
-        }
-        return aus;
-      }
-
-      function maskeFuer(abschnitt) {
-        masseSetzen();
-        var ab = abschnitt.getBoundingClientRect();
-        if (ab.width < 10 || ab.height < 10) return null;
-        var c = document.createElement('canvas');
-        c.width  = Math.max(1, Math.round(ab.width  * SKALA));
-        c.height = Math.max(1, Math.round(ab.height * SKALA));
-        var g = c.getContext('2d');
-        g.fillStyle = '#fff';
-        g.fillRect(0, 0, c.width, c.height);
-        var kaesten = kaestenIn(abschnitt);
-        if (!kaesten.length) return null;
-        g.globalCompositeOperation = 'destination-out';
-        g.fillStyle = '#000';
-        // Zwei Durchgaenge: erst der harte Kern, damit unter Text wirklich
-        // nichts stehen bleibt. Ein einzelner weichgezeichneter Kasten
-        // radiert die Mitte nur zu etwa 84 Prozent aus.
-        for (var d = 0; d < 2; d++) {
-          if ('filter' in g) g.filter = d === 0 ? 'none' : 'blur(' + (WEICH * SKALA) + 'px)';
-          for (var i = 0; i < kaesten.length; i++) {
-            var r = kaesten[i];
-            g.fillRect((r.left - ab.left - LUFT) * SKALA, (r.top - ab.top - LUFT) * SKALA,
-                       (r.width + LUFT * 2) * SKALA, (r.height + LUFT * 2) * SKALA);
-          }
-        }
-        if ('filter' in g) g.filter = 'none';
-        return c.toDataURL('image/png');
-      }
-
-      // Billig: nur der Kachelversatz. Laeuft sofort bei jeder Verschiebung,
-      // damit an den Abschnittsgrenzen nie eine Naht sichtbar wird.
-      function kachelhoehe() {
-        var v = getComputedStyle(document.documentElement)
-                  .getPropertyValue('--muster-hoehe');
-        return parseFloat(v) || 930;
-      }
-
-      function versaetze() {
-        var y = window.pageYOffset;
-        var h = kachelhoehe();
-        var liste = document.querySelectorAll('section');
-        for (var i = 0; i < liste.length; i++) {
-          var oben = liste[i].getBoundingClientRect().top + y;
-          liste[i].style.setProperty('--muster-y', -(oben % h) + 'px');
-        }
-      }
-
-      // Teuer: die Masken neu zeichnen. Nur gebuendelt.
-      var laeuft = false;
-      function bauen() {
-        if (laeuft) return;
-        laeuft = true;
-        versaetze();
-        var liste = document.querySelectorAll('section');
-        for (var i = 0; i < liste.length; i++) {
-          var d = maskeFuer(liste[i]);
-          if (d) liste[i].style.setProperty('--muster-maske', 'url(' + d + ')');
-        }
-        laeuft = false;
-      }
-
-      var timer;
-      function spaeter() { versaetze(); clearTimeout(timer); timer = setTimeout(bauen, 120); }
-
-      bauen();
-      window.addEventListener('load', spaeter);
-      window.addEventListener('resize', spaeter);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(spaeter);
-      document.addEventListener('toggle', spaeter, true);   // aufklappbare Fragen
-      // Nachladende Bilder verschieben Abschnitte noch nach dem load-Ereignis.
-      // Ohne das waeren die Versaetze veraltet und das Muster bekaeme eine Naht.
-      if (window.ResizeObserver) {
-        var beo = new ResizeObserver(spaeter);
-        beo.observe(document.body);
-        var abschnitte = document.querySelectorAll('section');
-        for (var i = 0; i < abschnitte.length; i++) beo.observe(abschnitte[i]);
-      }
+      var alt = ['#preise', '#buchen', '#warum', '#ablauf', '#leistungen', '#kontakt', '#abitur-kurs-promo', '#abschluss'];
+      if (alt.indexOf(location.hash) !== -1) location.replace('nachhilfe.html' + location.search + location.hash);
     })();
   </script>
   <script>
-    // Nachhilfe-Abo buchen. Das Formular schickt einen normalen POST an den Kursserver,
-    // der leitet direkt zu Stripe weiter. Die Preise hier muessen zu
-    // server/lib/nachhilfeTarife.js passen.
+    // Anmeldung zum Abi-Bootcamp: normaler POST an den Kursserver (server/routes/bootcamp.js),
+    // der leitet zu Stripe weiter. Preise muessen zu server/lib/bootcamp.js passen.
     (function () {
-      var PREISE = {
-        basic:    { stunde: 35, monat: 140, abiStunde: 40, abiMonat: 160 },
-        intensiv: { stunde: 30, monat: 240, abiStunde: 35, abiMonat: 280 }
-      };
+      var lokal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      var SERVER = lokal ? 'http://localhost:3999' : 'https://kurs.alexsmathguides.de';
       var form = document.getElementById('buchen-form');
-      if (!form) return;
-      var schalter = document.getElementById('abi-schalter');
-      var abiForm = document.getElementById('abi-form');
-      var abiZeile = document.getElementById('abi-zeile');
       var summe = document.getElementById('buchen-summe');
       var fehler = document.getElementById('buchen-fehler');
+      form.action = SERVER + '/bootcamp/buchen';
 
-      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-        form.action = 'http://localhost:3999/nachhilfe/buchen';
+      function kurs() {
+        var r = form.querySelector('input[name="kurs"]:checked');
+        return r ? r.value : 'lk';
       }
-
-      function paket() {
-        var r = form.querySelector('input[name="paket"]:checked');
-        return r ? r.value : 'basic';
-      }
-
       function zeigen() {
-        var abi = abiForm.checked;
-        Object.keys(PREISE).forEach(function (k) {
-          var p = PREISE[k];
-          document.querySelectorAll('[data-preis="' + k + '-stunde"]').forEach(function (el) {
-            el.textContent = abi ? p.abiStunde : p.stunde;
-          });
-          document.querySelectorAll('[data-preis="' + k + '-monat"]').forEach(function (el) {
-            el.textContent = abi ? p.abiMonat : p.monat;
-          });
-        });
-        var pk = paket();
-        abiZeile.hidden = pk === 'probestunde';
-        if (pk === 'probestunde') {
-          summe.textContent = 'Probestunde, 45 Minuten: einmalig 19 €';
-        } else {
-          var p = PREISE[pk];
-          summe.textContent = (pk === 'basic' ? 'Basic' : 'Intensiv') + (abi ? ' mit Abiturvorbereitung' : '') +
-            ': ' + (abi ? p.abiMonat : p.monat) + ' € im Monat, monatlich kündbar';
-        }
+        summe.textContent = (kurs() === 'gk' ? 'Grundkurs' : 'Leistungskurs') +
+          ': heute 79 € für den ersten Kursmonat, danach 79 € im Monat. Monatlich kündbar.';
       }
-
-      schalter.addEventListener('change', function () { abiForm.checked = schalter.checked; zeigen(); });
-      abiForm.addEventListener('change', function () { schalter.checked = abiForm.checked; zeigen(); });
       form.addEventListener('change', zeigen);
-
-      // Knoepfe "Basic buchen", "Probestunde buchen" waehlen das Paket schon vor.
-      document.querySelectorAll('a[data-paket]').forEach(function (a) {
+      document.querySelectorAll('a[data-kurs]').forEach(function (a) {
         a.addEventListener('click', function () {
-          var r = form.querySelector('input[name="paket"][value="' + a.getAttribute('data-paket') + '"]');
-          if (r) { r.checked = true; zeigen(); }
+          var r = form.querySelector('input[name="kurs"][value="' + a.getAttribute('data-kurs') + '"]');
+          if (r && !r.disabled) { r.checked = true; zeigen(); }
         });
       });
-
       form.addEventListener('submit', function () {
         var knopf = form.querySelector('.buchen-knopf');
-        knopf.disabled = true;
-        knopf.textContent = 'Einen Moment …';
-        // Zurueck-Taste aus dem Stripe-Checkout: Knopf wieder freigeben.
-        window.addEventListener('pageshow', function () {
-          knopf.disabled = false; knopf.textContent = 'Weiter zur Bezahlung';
-        }, { once: true });
+        knopf.disabled = true; knopf.textContent = 'Einen Moment …';
+        window.addEventListener('pageshow', function () { knopf.disabled = false; knopf.textContent = 'Weiter zur Bezahlung'; }, { once: true });
       });
+
+      // Freie Plaetze vom Server. Klappt das nicht, bleibt die Anzeige einfach leer.
+      fetch(SERVER + '/bootcamp/plaetze').then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+        if (!p) return;
+        ['gk', 'lk'].forEach(function (k) {
+          if (typeof p[k] !== 'number') return;
+          var el = document.querySelector('[data-plaetze="' + k + '"]');
+          var radio = form.querySelector('input[name="kurs"][value="' + k + '"]');
+          var knopf = document.querySelector('a[data-kurs="' + k + '"]');
+          if (p[k] <= 0) {
+            el.textContent = 'Ausgebucht';
+            radio.disabled = true;
+            if (radio.checked) { var andere = form.querySelector('input[name="kurs"]:not(:disabled)'); if (andere) andere.checked = true; }
+            knopf.textContent = 'Ausgebucht'; knopf.setAttribute('aria-disabled', 'true'); knopf.style.pointerEvents = 'none'; knopf.style.opacity = '.5';
+          } else {
+            el.textContent = p[k] <= 15 ? 'Noch ' + p[k] + ' von 15 Plätzen frei' : '';
+          }
+        });
+        zeigen();
+      }).catch(function () {});
 
       var MELDUNGEN = {
         angaben: 'Bitte fülle alle Pflichtfelder aus.',
-        zustimmung: 'Bitte bestätige noch den Haken zu AGB und Unterrichtsbeginn.',
-        tarif: 'Bitte wähle einen Tarif aus.',
+        zustimmung: 'Bitte bestätige noch den Haken zu AGB und Kursbeginn.',
+        kurs: 'Bitte wähle Grundkurs oder Leistungskurs.',
+        freund: 'Die E-Mail-Adresse deines Freundes sieht nicht richtig aus.',
+        voll: 'Diese Gruppe ist leider schon voll. Schreib mir per WhatsApp, dann öffne ich bei genug Nachfrage eine weitere.',
         technik: 'Da ist technisch etwas schiefgegangen. Versuch es bitte gleich noch einmal oder schreib mir per WhatsApp.'
       };
       var f = new URLSearchParams(location.search).get('fehler');
-      if (f) {
-        fehler.textContent = MELDUNGEN[f] || MELDUNGEN.technik;
-        fehler.hidden = false;
-      }
-
+      if (f) { fehler.textContent = MELDUNGEN[f] || MELDUNGEN.technik; fehler.hidden = false; }
       zeigen();
     })();
   </script>
   <script src="/menue.js" defer></script>
-  <script>
-    // Black Friday: bis 27.11.2026, 24 Uhr 29 statt 49 Euro. Die Kasse (kurs.alexsmathguides.de,
-    // server/lib/kurspreis.js) stellt zur selben Zeit von selbst zurück; danach zeigt die
-    // Seite ohne neuen Push wieder den normalen Preis.
-    (function () {
-      var ENDE = new Date('2026-11-28T00:00:00+01:00').getTime();
-      if (Date.now() >= ENDE) return;
-      var alt = [];
-      document.querySelectorAll('.kp').forEach(function (el) {
-        alt.push([el, el.innerHTML]);
-        el.innerHTML = '<s>49&nbsp;&euro;</s> <ins>29&nbsp;&euro;</ins>';
-      });
-      var banner = document.getElementById('bf-banner'), uhr = document.getElementById('bf-uhr');
-      if (banner) banner.hidden = false;
-      function z(n) { return (n < 10 ? '0' : '') + n; }
-      function tick() {
-        var rest = ENDE - Date.now();
-        if (rest <= 0) {
-          if (banner) banner.hidden = true;
-          alt.forEach(function (a) { a[0].innerHTML = a[1]; });
-          clearInterval(t);
-          return;
-        }
-        var s = Math.floor(rest / 1000);
-        if (uhr) uhr.textContent = z(Math.floor(s / 3600)) + ':' + z(Math.floor(s / 60) % 60) + ':' + z(s % 60);
-      }
-      var t = setInterval(tick, 1000); tick();
-    })();
-  </script>
 </body>
 </html>
