@@ -865,6 +865,9 @@
     .lp-kurse { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
     .lp-kurs { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 32px 30px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(11,42,74,.06); }
     .lp-kurs h3 { font-size: 22px; line-height: 1.25; margin: 14px 0 10px; }
+    .lp-termin { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: var(--primary); background: var(--accent); border-radius: 12px; padding: 10px 14px; margin: 0 0 16px; }
+    .lp-termin svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .lp-kurs--lk .lp-termin { background: rgba(255,255,255,.12); color: #fff; }
     .lp-kurs-marke { align-self: flex-start; background: var(--accent); color: var(--primary); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
     .lp-passt { color: var(--muted); font-size: 15.5px; line-height: 1.55; margin: 0 0 18px; }
     .lp-passt b { color: var(--text); }
@@ -1032,11 +1035,13 @@
           <p class="lp-lead">Statt allein und ohne Plan zu lernen, arbeitest du jede Woche live mit einer Lehrkraft und deiner Gruppe an genau den Themen, die im Abi drankommen. Getrennt nach Grundkurs und Leistungskurs.</p>
           <ul class="lp-fakten">
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>Live-Unterricht über Zoom</li>
-            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>90 Minuten pro Woche</li>
-            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg></span>GK und LK getrennt</li>
+            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>90 Minuten pro Woche, 17 Uhr</li>
+            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg></span>LK dienstags, GK mittwochs</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8M20.5 19c0-2.4-1.4-4.2-3.4-4.8"/></svg></span>Max. 15 pro Gruppe</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>Start Mitte Januar 2027</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>Online-Kurs inklusive</li>
+            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span>Jede Session aufgezeichnet</li>
+            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></span>Monatlich kündbar</li>
           </ul>
           <a class="btn btn-primary lp-cta" href="#kurse">Jetzt Platz im Bootcamp sichern &rarr;</a>
           <p class="lp-vertrauen">Monatlich kündbar · Keine Mindestlaufzeit · Sofort Zugang zum Online-Kurs</p>
@@ -1048,7 +1053,8 @@
             <h2>Das bekommst du für 79&nbsp;&euro; im Monat</h2>
           </div>
           <ul class="lp-haken">
-            <li><b>4 Live-Einheiten à 90 Minuten</b>, in der Regel eine pro Woche</li>
+            <li><b>4 Live-Einheiten à 90 Minuten</b>, jede Woche zum festen Termin um 17 Uhr</li>
+            <li><b>Jede Session wird aufgezeichnet</b>, du kannst sie hinterher jederzeit ansehen</li>
             <li><b>Feste Gruppe auf deinem Niveau:</b> Grundkurs oder Leistungskurs, höchstens 15 Schüler</li>
             <li><b>Typische Abituraufgaben</b>, Schritt für Schritt gemeinsam gelöst</li>
             <li><b>Deine Fragen</b> direkt in der Einheit geklärt</li>
@@ -1089,12 +1095,14 @@
           <article class="lp-kurs">
             <span class="lp-kurs-marke">Grundkurs</span>
             <h3>Sicher durch das Mathe-Abi im Grundkurs.</h3>
+            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Jeden Mittwoch, 17:00 bis 18:30 Uhr</p>
             <p class="lp-passt"><b>Passt zu dir, wenn</b> du den Stoff endlich verstehen, Lücken schließen und typische Abituraufgaben selbstständig lösen willst.</p>
             <ul class="lp-haken">
               <li>Analysis, Analytische Geometrie und Stochastik auf GK-Niveau</li>
               <li>Typische Abituraufgaben gemeinsam Schritt für Schritt lösen</li>
               <li>Fragen stellen und verständliche Antworten bekommen</li>
               <li>Austausch und Unterstützung in der Gruppe</li>
+              <li>Aufzeichnung jeder Session zum Nachschauen</li>
               <li>Vollständiger Online-Kurs inklusive</li>
             </ul>
             <div class="lp-kurs-fuss">
@@ -1107,6 +1115,7 @@
           <article class="lp-kurs lp-kurs--lk">
             <span class="lp-kurs-marke">Leistungskurs</span>
             <h3>Fit für die anspruchsvollen Abituraufgaben.</h3>
+            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Jeden Dienstag, 17:00 bis 18:30 Uhr</p>
             <p class="lp-passt"><b>Passt zu dir, wenn</b> du komplexe Aufgaben und Lösungswege sicher beherrschen und auch bei schwierigen Aufgaben den Überblick behalten willst.</p>
             <ul class="lp-haken">
               <li>Analysis, Analytische Geometrie und Stochastik auf LK-Niveau</li>
@@ -1114,6 +1123,7 @@
               <li>Auch bei schwierigen Aufgaben den Überblick behalten</li>
               <li>Fragen stellen und verständliche Antworten bekommen</li>
               <li>Austausch und Unterstützung in der Gruppe</li>
+              <li>Aufzeichnung jeder Session zum Nachschauen</li>
               <li>Vollständiger Online-Kurs inklusive</li>
             </ul>
             <div class="lp-kurs-fuss">
@@ -1247,11 +1257,11 @@
               <legend>Welcher Kurs?</legend>
               <label class="paket-option">
                 <input type="radio" name="kurs" value="gk">
-                <span><b>Grundkurs</b><small><s>99&nbsp;&euro;</s> 79&nbsp;&euro; im Monat (Early Bird)</small></span>
+                <span><b>Grundkurs</b><small>Mittwochs 17:00 bis 18:30 Uhr</small><small><s>99&nbsp;&euro;</s> 79&nbsp;&euro; im Monat (Early Bird)</small></span>
               </label>
               <label class="paket-option">
                 <input type="radio" name="kurs" value="lk" checked>
-                <span><b>Leistungskurs</b><small><s>99&nbsp;&euro;</s> 79&nbsp;&euro; im Monat (Early Bird)</small></span>
+                <span><b>Leistungskurs</b><small>Dienstags 17:00 bis 18:30 Uhr</small><small><s>99&nbsp;&euro;</s> 79&nbsp;&euro; im Monat (Early Bird)</small></span>
               </label>
             </fieldset>
 
@@ -1300,7 +1310,7 @@
             <ol>
               <li>Du bekommst sofort eine Bestätigung per E-Mail.</li>
               <li>Darin steht dein Zugang zum Online-Kurs, mit dem du direkt loslegen kannst.</li>
-              <li>Rechtzeitig vor dem Start Mitte Januar bekommst du deine festen Termine und den Zoom-Link.</li>
+              <li>Rechtzeitig vor dem Start Mitte Januar bekommst du den Zoom-Link für deine Gruppe.</li>
             </ol>
             <p>Bei Minderjährigen meldet bitte ein Elternteil an. Fragen vorher? <a href="https://wa.me/4915233954481" target="_blank" rel="noopener">Schreib mir per WhatsApp.</a></p>
           </aside>
@@ -1320,7 +1330,7 @@
           </details>
           <details>
             <summary>Wie oft findet der Live-Unterricht statt?</summary>
-            <p>Jeden Monat gibt es 4 Live-Einheiten, in der Regel eine pro Woche, jeweils zu einem festen Termin am Nachmittag oder frühen Abend. Die genauen Termine bekommst du rechtzeitig vor dem Start per E-Mail.</p>
+            <p>Einmal pro Woche zum festen Termin: Der <b>Leistungskurs</b> trifft sich jeden <b>Dienstag</b>, der <b>Grundkurs</b> jeden <b>Mittwoch</b>, jeweils von 17:00 bis 18:30 Uhr. Das sind 4 Live-Einheiten im Monat.</p>
           </details>
           <details>
             <summary>Wie lange dauert eine Live-Einheit?</summary>
@@ -1340,7 +1350,7 @@
           </details>
           <details>
             <summary>Was passiert, wenn ich einmal nicht teilnehmen kann?</summary>
-            <p>Die Inhalte kannst du im Online-Kurs selbst wiederholen, und deine Fragen stellst du in der nächsten Einheit. Eine Aufzeichnung der Live-Einheiten gibt es nicht.</p>
+            <p>Kein Problem. Jede Session wird aufgezeichnet, und du kannst sie dir hinterher jederzeit ansehen. Deine Fragen dazu stellst du einfach in der nächsten Einheit.</p>
           </details>
           <details>
             <summary>Ist der Online-Kurs wirklich inklusive?</summary>
@@ -1360,7 +1370,7 @@
           </details>
           <details>
             <summary>Was passiert nach meiner Anmeldung?</summary>
-            <p>Du bekommst eine Bestätigung per E-Mail mit deinem Zugang zum Online-Kurs. Rechtzeitig vor dem Start folgen deine festen Termine und der Zoom-Link.</p>
+            <p>Du bekommst eine Bestätigung per E-Mail mit deinem Zugang zum Online-Kurs. Rechtzeitig vor dem Start folgt der Zoom-Link für deine Gruppe.</p>
           </details>
           <details>
             <summary>Wie funktioniert der Freundes-Rabatt?</summary>
