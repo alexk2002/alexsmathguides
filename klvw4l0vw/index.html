@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#f7fafc">
 <title>Für dich ❤</title>
 <style>
   :root {
@@ -20,21 +20,29 @@
   html, body { margin: 0; height: 100%; }
   body {
     min-height: 100svh;
-    background: radial-gradient(ellipse at 50% -10%, #263d7a 0%, #13224a 45%, var(--nacht) 100%);
-    color: #fff;
+    background:
+      radial-gradient(ellipse at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, #f7fafc 0%, #eaf2f7 55%, #e3edf4 100%);
+    color: #1f3b2c;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
   }
-  #schnee { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  #schnee { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .wald { position: fixed; left: 0; right: 0; bottom: 0; height: 26svh; z-index: 0; pointer-events: none; }
+  .wald svg { width: 100%; height: 100%; display: block; }
+  .flocken-muster {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='%23c9dbe8' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate(30 34)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8'/%3E%3C/g%3E%3Cg transform='translate(104 96) scale(.7)'%3E%3Cpath d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='96' cy='26' r='2' fill='%23d3e2ec'/%3E%3Ccircle cx='38' cy='112' r='1.6' fill='%23d3e2ec'/%3E%3C/svg%3E");
+  }
 
   header { position: relative; z-index: 1; text-align: center; margin: 0 0 26px; }
-  .fuer { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-hell); opacity: .85; }
+  .fuer { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: #2d6a4f; font-weight: 600; }
   h1 {
     margin: 4px 0 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
-    font-size: clamp(1.7rem, 7vw, 2.4rem); color: var(--gold);
-    text-shadow: 0 0 18px rgba(233,196,106,.35);
+    font-size: clamp(1.7rem, 7vw, 2.4rem); color: #a3162a;
+    text-shadow: 0 1px 0 #fff, 0 0 18px rgba(255,255,255,.9);
   }
 
   /* ---------- Bühne mit Deko ---------- */
@@ -43,7 +51,7 @@
     position: relative; width: 100%; aspect-ratio: 3 / 4;
     border-radius: 14px; overflow: visible;
     background: #10193a;
-    box-shadow: 0 0 0 3px var(--gold), 0 0 0 8px #7a1420, 0 0 0 10px var(--gold), 0 25px 60px rgba(0,0,0,.55);
+    box-shadow: 0 0 0 3px var(--gold), 0 0 0 8px #7a1420, 0 0 0 10px var(--gold), 0 22px 50px rgba(40,60,80,.3);
   }
   .foto {
     position: absolute; inset: 0; border-radius: 14px;
@@ -110,7 +118,7 @@
     60% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); }
   }
 
-  .hinweis { position: relative; z-index: 1; margin: 34px 0 0; font-size: .85rem; color: rgba(255,255,255,.7); text-align: center; }
+  .hinweis { position: relative; z-index: 1; margin: 34px 0 0; font-size: .85rem; color: #2d4a3a; font-weight: 500; text-align: center; text-shadow: 0 0 8px #fff, 0 0 4px #fff; }
 
   .toast {
     position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 30;
@@ -150,6 +158,8 @@
 </style>
 </head>
 <body>
+<div class="flocken-muster" aria-hidden="true"></div>
+<div class="wald" aria-hidden="true"><svg id="wald" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice"></svg></div>
 <canvas id="schnee"></canvas>
 <header>
   <div class="fuer">Für dich ❤</div>
@@ -216,6 +226,26 @@
         <ellipse cx="${x - 1.3}" cy="${y + 7}" rx="1.2" ry="2" fill="#fff" opacity=".6"/></g>`;
     }
     svg.innerHTML = html;
+  })();
+
+  // Verschneiter Wald am unteren Rand
+  (() => {
+    const baum = (x, h, farbe) => {
+      const b = h * .42, stufen = 4;
+      let p = `<rect x="${x - h * .035}" y="${120 - h * .14}" width="${h * .07}" height="${h * .14}" fill="#5b3a24"/>`;
+      for (let i = 0; i < stufen; i++) {
+        const unten = 120 - h * .1 - i * h * .2, oben = unten - h * .38, w = b * (1 - i * .2);
+        p += `<path d="M${x - w} ${unten} Q${x} ${unten - h * .05} ${x + w} ${unten} L${x} ${oben} Z" fill="${farbe}"/>`;
+        p += `<path d="M${x - w * .45} ${oben + (unten - oben) * .55} Q${x} ${oben + (unten - oben) * .45} ${x + w * .45} ${oben + (unten - oben) * .55} L${x} ${oben} Z" fill="#fff" opacity=".92"/>`;
+      }
+      return p;
+    };
+    let s = '<path d="M0 104 Q60 88 130 100 T260 96 T400 100 V120 H0 Z" fill="#f4f8fb"/>';
+    [[18, 52], [70, 40], [150, 46], [232, 38], [300, 54], [372, 44], [118, 30], [268, 30]].forEach(([x, h]) => s += baum(x, h, '#7fa894'));
+    s += '<path d="M0 110 Q80 98 170 108 T330 104 T400 108 V120 H0 Z" fill="#ffffff"/>';
+    [[-4, 74], [44, 56], [340, 62], [394, 80], [196, 34]].forEach(([x, h]) => s += baum(x, h, '#1f5e3a'));
+    s += '<path d="M0 116 Q100 110 200 116 T400 115 V120 H0 Z" fill="#ffffff"/>';
+    $('wald').innerHTML = s;
   })();
 
   // Heutiges Datum in Deutschland. Zum Ausprobieren auf localhost: ?tag=7
@@ -317,16 +347,26 @@
     cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
     cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     flocken = Array.from({ length: Math.round(innerWidth / 9) }, () => ({
-      x: zufall(0, innerWidth), y: zufall(0, innerHeight), r: zufall(.8, 2.6), v: zufall(.25, .9), p: zufall(0, 6.28),
+      x: zufall(0, innerWidth), y: zufall(0, innerHeight), r: zufall(1.2, 3), v: zufall(.25, .9), p: zufall(0, 6.28),
+      kristall: Math.random() < .3, dreh: zufall(0, 6.28),
     }));
   }
   function schneien() {
     cx.clearRect(0, 0, innerWidth, innerHeight);
-    cx.fillStyle = 'rgba(255,255,255,.75)';
+    cx.fillStyle = 'rgba(160,190,214,.75)';
+    cx.strokeStyle = 'rgba(150,182,208,.8)'; cx.lineWidth = 1.2; cx.lineCap = 'round';
     for (const f of flocken) {
       f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3;
       if (f.y > innerHeight + 5) { f.y = -5; f.x = zufall(0, innerWidth); }
-      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+      if (f.kristall) {
+        const l = f.r * 2.6; f.dreh += .004;
+        cx.beginPath();
+        for (let a = 0; a < 3; a++) {
+          const w = f.dreh + a * Math.PI / 3;
+          cx.moveTo(f.x - Math.cos(w) * l, f.y - Math.sin(w) * l); cx.lineTo(f.x + Math.cos(w) * l, f.y + Math.sin(w) * l);
+        }
+        cx.stroke();
+      } else { cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill(); }
     }
     requestAnimationFrame(schneien);
   }
