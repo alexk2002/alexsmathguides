@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1530">
+<title>Für dich ❤</title>
+<style>
+  :root {
+    --nacht: #0b1530;
+    --gold: #e9c46a;
+    --gold-hell: #f6e2a8;
+    --papier: #fff8ec;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100svh;
+    background: radial-gradient(ellipse at 50% -10%, #263d7a 0%, #13224a 45%, var(--nacht) 100%);
+    color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  }
+  #schnee { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  header { position: relative; z-index: 1; text-align: center; margin: 4px 0 12px; }
+  .fuer { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-hell); opacity: .85; }
+  h1 {
+    margin: 4px 0 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+    font-size: clamp(1.7rem, 7vw, 2.4rem); color: var(--gold);
+    text-shadow: 0 0 18px rgba(233,196,106,.35);
+  }
+
+  .kalender {
+    position: relative; z-index: 1;
+    width: min(94vw, 460px, calc((100svh - 150px) * 0.7505));
+    aspect-ratio: 1080 / 1439;
+    border-radius: 14px;
+    background: #10193a center / cover no-repeat;
+    box-shadow: 0 0 0 3px var(--gold), 0 0 0 7px #10193a, 0 0 0 8px rgba(233,196,106,.5), 0 25px 60px rgba(0,0,0,.55);
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, 1fr);
+    overflow: visible;
+  }
+  .zelle { position: relative; perspective: 700px; cursor: pointer; }
+  .zelle.offen { z-index: 3; }
+  .zelle.offen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 10px rgba(0,0,0,.45);
+  }
+  .tuer {
+    position: absolute; inset: 0;
+    transform-origin: left center; transform-style: preserve-3d;
+    transition: transform 1.1s cubic-bezier(.25, 1.25, .45, 1);
+  }
+  .zelle.offen .tuer { transform: rotateY(-112deg); }
+  .seite { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .vorne {
+    border: 1px solid rgba(233,196,106,.55);
+    background-color: var(--farbe);
+    background-image:
+      radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.6px),
+      linear-gradient(160deg, rgba(255,255,255,.12), rgba(0,0,0,.18));
+    background-size: 11px 11px, 100% 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .vorne::after { /* Türknauf */
+    content: ""; position: absolute; right: 9%; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+    border-radius: 50%; background: var(--gold); box-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+  .zahl {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+    font-size: clamp(1.2rem, 5.6vw, 1.75rem); color: var(--gold-hell);
+    text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 0 10px rgba(233,196,106,.3);
+  }
+  .hinten {
+    transform: rotateY(180deg);
+    background: linear-gradient(90deg, #d8c39a, #ead9b6);
+    border: 1px solid #bfa774;
+  }
+  .zelle.heute:not(.offen) .vorne { animation: leuchten 2.2s ease-in-out infinite; }
+  @keyframes leuchten {
+    0%, 100% { box-shadow: inset 0 0 0 rgba(246,226,168,0), 0 0 0 rgba(246,226,168,0); }
+    50% { box-shadow: inset 0 0 14px rgba(246,226,168,.55), 0 0 14px rgba(246,226,168,.7); }
+  }
+  .wackeln { animation: wackeln .5s ease; }
+  @keyframes wackeln {
+    20% { transform: rotate(-3deg); } 40% { transform: rotate(3deg); }
+    60% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); }
+  }
+
+  .hinweis { position: relative; z-index: 1; margin-top: 16px; font-size: .85rem; color: rgba(255,255,255,.7); text-align: center; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 30;
+    transform: translate(-50%, 20px); opacity: 0;
+    background: rgba(255,248,236,.96); color: #3a2a12; font-weight: 600;
+    padding: 11px 18px; border-radius: 999px; box-shadow: 0 8px 30px rgba(0,0,0,.4);
+    transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap;
+  }
+  .toast.da { opacity: 1; transform: translate(-50%, 0); }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(6,10,28,.55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    opacity: 0; pointer-events: none; transition: opacity .35s;
+  }
+  .overlay.da { opacity: 1; pointer-events: auto; }
+  .karte {
+    position: relative; width: min(92vw, 400px); max-height: 85svh; overflow-y: auto;
+    background: var(--papier); color: #33240f; border-radius: 18px;
+    padding: 30px 26px 22px; text-align: center;
+    box-shadow: 0 0 0 2px var(--gold), 0 0 0 7px var(--papier), 0 0 0 8px var(--gold), 0 30px 80px rgba(0,0,0,.6);
+    transform: scale(.6) rotate(-5deg); opacity: 0;
+    transition: transform .55s cubic-bezier(.2, 1.5, .4, 1), opacity .3s;
+  }
+  .overlay.da .karte { transform: none; opacity: 1; }
+  .karte .symbol { font-size: 3rem; line-height: 1; animation: schlagen 1.4s ease-in-out infinite; display: inline-block; }
+  @keyframes schlagen { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+  .karte .datum { margin: 10px 0 14px; font-family: Georgia, serif; font-style: italic; color: #9a7322; font-size: 1.05rem; }
+  .karte .text { font-family: Georgia, serif; font-size: 1.12rem; line-height: 1.6; white-space: pre-line; text-align: left; }
+  .karte button {
+    margin-top: 22px; border: 0; border-radius: 999px; padding: 11px 26px; font: inherit; font-weight: 600;
+    background: linear-gradient(135deg, #c0392b, #8e1b2b); color: #fff; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(142,27,43,.4);
+  }
+
+  .teilchen { position: fixed; z-index: 25; pointer-events: none; will-change: transform, opacity; line-height: 1; }
+  .fehler { position: relative; z-index: 1; margin-top: 30vh; text-align: center; color: var(--gold-hell); font-family: Georgia, serif; font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<canvas id="schnee"></canvas>
+<header>
+  <div class="fuer">Für dich ❤</div>
+  <h1>Dein Adventskalender</h1>
+</header>
+<main id="kalender" class="kalender" hidden></main>
+<p id="hinweis" class="hinweis" hidden>Jeden Tag darfst du ein Türchen öffnen.</p>
+<p id="fehler" class="fehler" hidden>Dieser Link ist leider unvollständig.</p>
+<div id="toast" class="toast"></div>
+<div id="overlay" class="overlay">
+  <div class="karte" role="dialog" aria-modal="true">
+    <div class="symbol" id="k-symbol"></div>
+    <div class="datum" id="k-datum"></div>
+    <div class="text" id="k-text"></div>
+    <button id="k-zu" type="button">❤ Schließen</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Anordnung der Türchen auf dem Foto (3 Spalten, 7 Reihen).
+  const ANORDNUNG = [9, 4, 16, 13, 20, 7, 18, 11, 22, 24, 6, 23, 15, 21, 10, 5, 14, 19, 12, 8, 17];
+  const FARBEN = ['#8e1b2b', '#1f4d3a', '#1c2c5b', '#6d1630', '#2a5a45', '#7a2a1a'];
+  const SYMBOL = { kuss: '💋', herzen: '❤️', schnee: '❄️', sterne: '⭐', konfetti: '🎁' };
+  const SPEICHER = 'advent-2026-offen';
+
+  const $ = (id) => document.getElementById(id);
+  const vorschau = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.search.includes('vorschau');
+
+  // Heutiges Datum in Deutschland, egal wo das Handy gerade ist.
+  const heuteISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+  const darfOeffnen = (tag) => vorschau || heuteISO >= '2026-12-' + String(tag).padStart(2, '0');
+  const tageBis = (tag) => {
+    const [j, m, d] = heuteISO.split('-').map(Number);
+    if (j !== 2026 || m !== 12) return null;
+    return tag - d;
+  };
+
+  let offen = new Set();
+  try { offen = new Set(JSON.parse(localStorage.getItem(SPEICHER) || '[]')); } catch (e) {}
+  const merken = () => { try { localStorage.setItem(SPEICHER, JSON.stringify([...offen])); } catch (e) {} };
+
+  // ---------- Entschlüsseln ----------
+  const b64 = (s) => {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  };
+  async function laden() {
+    const schluessel = location.hash.slice(1);
+    if (!schluessel) throw new Error('kein Schlüssel');
+    const roh = b64((await (await fetch('daten.txt', { cache: 'no-cache' })).text()).trim());
+    const key = await crypto.subtle.importKey('raw', b64(schluessel), 'AES-GCM', false, ['decrypt']);
+    const klar = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: roh.slice(0, 12) }, key, roh.slice(12));
+    return JSON.parse(new TextDecoder().decode(klar));
+  }
+
+  // ---------- Kalender ----------
+  let daten;
+  function bauen() {
+    const k = $('kalender');
+    k.style.backgroundImage = `url(${daten.bild})`;
+    ANORDNUNG.forEach((tag, i) => {
+      const z = document.createElement('div');
+      z.className = 'zelle';
+      z.dataset.tag = tag;
+      z.innerHTML = `<div class="tuer"><div class="seite vorne" style="--farbe:${FARBEN[i % FARBEN.length]}"><span class="zahl">${tag}</span></div><div class="seite hinten"></div></div>`;
+      if (offen.has(tag)) z.classList.add('offen');
+      if (darfOeffnen(tag) && daten.tage[tag] && !offen.has(tag)) z.classList.add('heute');
+      z.addEventListener('click', () => klick(z, tag));
+      k.appendChild(z);
+    });
+    k.hidden = false;
+    $('hinweis').hidden = false;
+  }
+
+  function klick(z, tag) {
+    if (offen.has(tag)) { karte(tag); return; }
+    if (!darfOeffnen(tag)) {
+      const n = tageBis(tag);
+      toast(n === 1 ? 'Morgen darfst du hier rein 🤫' : n ? `Noch ${n} Mal schlafen 😴` : 'Noch ein bisschen Geduld 🤫');
+      return wackeln(z);
+    }
+    if (!daten.tage[tag]) { toast('Hier wird noch eingepackt 🎁'); return wackeln(z); }
+
+    offen.add(tag); merken();
+    z.classList.remove('heute');
+    z.classList.add('offen');
+    const r = z.getBoundingClientRect();
+    effekt(daten.tage[tag].effekt, r.left + r.width / 2, r.top + r.height / 2);
+    setTimeout(() => karte(tag), 1150);
+  }
+
+  function wackeln(z) {
+    z.classList.remove('wackeln'); void z.offsetWidth; z.classList.add('wackeln');
+  }
+
+  let toastUhr;
+  function toast(t) {
+    const el = $('toast');
+    el.textContent = t; el.classList.add('da');
+    clearTimeout(toastUhr); toastUhr = setTimeout(() => el.classList.remove('da'), 2200);
+  }
+
+  function karte(tag) {
+    const e = daten.tage[tag];
+    $('k-symbol').textContent = SYMBOL[e.effekt] || '❤️';
+    $('k-datum').textContent = `${tag}. Dezember`;
+    $('k-text').textContent = e.text;
+    $('overlay').classList.add('da');
+  }
+  const zu = () => $('overlay').classList.remove('da');
+  $('k-zu').addEventListener('click', zu);
+  $('overlay').addEventListener('click', (ev) => { if (ev.target.id === 'overlay') zu(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') zu(); });
+
+  // ---------- Effekte ----------
+  const zufall = (a, b) => a + Math.random() * (b - a);
+  function teilchen(inhalt, x, y, bahn, dauer, stil = {}) {
+    const el = document.createElement('div');
+    el.className = 'teilchen';
+    if (typeof inhalt === 'string') el.textContent = inhalt; else Object.assign(el.style, inhalt);
+    Object.assign(el.style, { left: x + 'px', top: y + 'px' }, stil);
+    document.body.appendChild(el);
+    el.animate(bahn, { duration: dauer, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' }).onfinish = () => el.remove();
+  }
+  function explosion(zeichen, x, y, anzahl, groesse = [18, 34]) {
+    for (let i = 0; i < anzahl; i++) {
+      const w = zufall(0, Math.PI * 2), weit = zufall(80, 260);
+      const dx = Math.cos(w) * weit, dy = Math.sin(w) * weit - 60;
+      const z = zeichen[i % zeichen.length];
+      teilchen(z, x, y, [
+        { transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx * .8}px), calc(-50% + ${dy * .8}px)) scale(1) rotate(${zufall(-30, 30)}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 140}px)) scale(.8) rotate(${zufall(-60, 60)}deg)`, opacity: 0 },
+      ], zufall(1300, 2200), { fontSize: zufall(...groesse) + 'px' });
+    }
+  }
+  function aufsteigen(zeichen, anzahl) {
+    for (let i = 0; i < anzahl; i++) {
+      const x = zufall(0, innerWidth), y = innerHeight + 30;
+      setTimeout(() => teilchen(zeichen[i % zeichen.length], x, y, [
+        { transform: 'translateY(0) scale(.8)', opacity: 0 },
+        { opacity: 1, offset: .15 },
+        { transform: `translate(${zufall(-60, 60)}px, ${-innerHeight - 80}px) scale(1.15) rotate(${zufall(-25, 25)}deg)`, opacity: 0 },
+      ], zufall(2600, 4200), { fontSize: zufall(18, 36) + 'px' }), i * 70);
+    }
+  }
+  function fallen(zeichen, anzahl, farbig) {
+    for (let i = 0; i < anzahl; i++) {
+      const x = zufall(0, innerWidth);
+      const inhalt = farbig
+        ? { width: zufall(6, 11) + 'px', height: zufall(10, 16) + 'px', background: farbig[i % farbig.length], borderRadius: '2px' }
+        : zeichen[i % zeichen.length];
+      setTimeout(() => teilchen(inhalt, x, -30, [
+        { transform: 'translateY(0) rotate(0)', opacity: 1 },
+        { transform: `translate(${zufall(-80, 80)}px, ${innerHeight + 60}px) rotate(${zufall(-540, 540)}deg)`, opacity: .9 },
+      ], zufall(2400, 4000), farbig ? {} : { fontSize: zufall(14, 28) + 'px', color: '#fff' }), i * 35);
+    }
+  }
+  function grosserKuss() {
+    teilchen('💋', innerWidth / 2, innerHeight / 2, [
+      { transform: 'translate(-50%,-50%) scale(0) rotate(-20deg)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.6) rotate(8deg)', opacity: 1, offset: .35 },
+      { transform: 'translate(-50%,-50%) scale(1.3) rotate(-4deg)', opacity: 1, offset: .7 },
+      { transform: 'translate(-50%,-50%) scale(2.4)', opacity: 0 },
+    ], 1300, { fontSize: '110px', zIndex: 26 });
+  }
+  function effekt(art, x, y) {
+    if (art === 'kuss') {
+      explosion(['💋', '❤️', '💕', '💋', '💗'], x, y, 26);
+      setTimeout(grosserKuss, 250);
+      aufsteigen(['💋', '❤️', '💕'], 22);
+    } else if (art === 'herzen') {
+      explosion(['❤️', '💕', '💗', '💖'], x, y, 28);
+      aufsteigen(['❤️', '💕', '💗'], 24);
+    } else if (art === 'schnee') {
+      explosion(['❄️', '✨'], x, y, 18);
+      fallen(['❄', '❅', '❆'], 60);
+    } else if (art === 'sterne') {
+      explosion(['⭐', '✨', '🌟'], x, y, 30, [16, 30]);
+      aufsteigen(['✨', '⭐'], 16);
+    } else {
+      explosion(['🎉', '✨', '❤️'], x, y, 18);
+      fallen(null, 90, ['#e9c46a', '#e76f51', '#c0392b', '#2a9d8f', '#f4a3c0', '#ffffff']);
+    }
+  }
+
+  // ---------- Schnee im Hintergrund ----------
+  const cv = $('schnee'), cx = cv.getContext('2d');
+  let flocken = [];
+  function groesse() {
+    cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    flocken = Array.from({ length: Math.round(innerWidth / 9) }, () => ({
+      x: zufall(0, innerWidth), y: zufall(0, innerHeight), r: zufall(.8, 2.6), v: zufall(.25, .9), p: zufall(0, 6.28),
+    }));
+  }
+  function schneien() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flocken) {
+      f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3;
+      if (f.y > innerHeight + 5) { f.y = -5; f.x = zufall(0, innerWidth); }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+    }
+    requestAnimationFrame(schneien);
+  }
+  addEventListener('resize', groesse);
+  groesse(); schneien();
+
+  laden().then((d) => { daten = d; bauen(); }).catch(() => { $('fehler').hidden = false; });
+})();
+</script>
+</body>
+</html>
