@@ -359,7 +359,7 @@
 
   function klick(z, tag) {
     if (offen.has(tag)) {
-      if (daten.tage[tag].video) { videoVorbereiten(tag); explosion(z); videoZeigen(tag); return; }
+      if (daten.tage[tag].video) { explosion(z); videoZeigen(tag); return; }
       karte(tag); return;
     }
     if (!darfOeffnen(tag)) {
