@@ -155,6 +155,43 @@
   }
 
   .fehler { position: relative; z-index: 1; text-align: center; color: var(--gold-hell); font-family: Georgia, serif; font-size: 1.1rem; }
+
+  /* ---------- Video-Türchen (TikTok-Stil) ---------- */
+  #konfetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+  .tt { position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center;
+    background: rgba(4,6,16,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .tt.da { opacity: 1; pointer-events: auto; }
+  .handy { position: relative; height: min(88svh, calc(94vw * 16 / 9)); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden;
+    background: #000; box-shadow: 0 0 0 2px #222, 0 30px 90px rgba(0,0,0,.7); transform: scale(.6) rotate(-6deg); opacity: 0;
+    transition: transform .7s cubic-bezier(.2, 1.4, .4, 1), opacity .4s; }
+  .tt.da .handy { transform: none; opacity: 1; }
+  .handy video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tt-oben { position: absolute; top: 14px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: .95rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6); pointer-events: none; }
+  .tt-oben span { opacity: .6; font-weight: 500; margin-right: 14px; }
+  .tt-zu { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0;
+    background: rgba(0,0,0,.35); color: #fff; font-size: 1.1rem; cursor: pointer; }
+  .tt-seite { position: absolute; right: 10px; bottom: 90px; display: flex; flex-direction: column; align-items: center; gap: 18px; color: #fff;
+    font-size: .75rem; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .tt-seite div { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .tt-seite .ico { font-size: 1.9rem; line-height: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); transition: transform .2s; }
+  .tt-seite .ava { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(135deg, #e63950, #f6c445);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .herz.an .ico { transform: scale(1.25); }
+  .tt-unten { position: absolute; left: 12px; right: 70px; bottom: 22px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
+  .tt-unten b { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .tt-unten p { margin: 0; font-size: .88rem; line-height: 1.35; }
+  .tt-musik { margin-top: 6px !important; font-size: .8rem !important; opacity: .9; }
+  .tt-balken { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.85); width: 0; }
+  .tt-play { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 4.5rem; color: rgba(255,255,255,.85);
+    text-shadow: 0 2px 10px rgba(0,0,0,.5); cursor: pointer; }
+  .tt-play.da { display: flex; }
+  .tt-laden { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-family: Georgia, serif;
+    font-style: italic; font-size: 1.1rem; }
+  .gross-herz { position: absolute; font-size: 5rem; pointer-events: none; animation: herzflug .9s ease-out forwards; }
+  @keyframes herzflug { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 0; } 25% { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%,-140%) scale(1); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -200,6 +237,29 @@
   </div>
 </div>
 
+<div id="tt" class="tt">
+  <div class="handy" id="handy">
+    <video id="tt-video" playsinline webkit-playsinline preload="auto"></video>
+    <div class="tt-laden" id="tt-laden">Wird ausgepackt … 🎁</div>
+    <div class="tt-play" id="tt-play">▶</div>
+    <div class="tt-oben"><span>Folge ich</span>Für dich</div>
+    <button class="tt-zu" id="tt-zu" type="button" aria-label="Schließen">✕</button>
+    <div class="tt-seite">
+      <div><span class="ava">🎄</span></div>
+      <div class="herz" id="tt-herz"><span class="ico">🤍</span><span id="tt-zahl">999k</span></div>
+      <div><span class="ico">💬</span><span>2412</span></div>
+      <div><span class="ico">🔖</span><span>24</span></div>
+      <div><span class="ico">↪️</span><span>Teilen</span></div>
+    </div>
+    <div class="tt-unten">
+      <b>@goofysue.alex</b>
+      <p>Türchen 10 🎄 unser Jahr in 30 Sekunden ❤️ #adventskalender #wir</p>
+      <p class="tt-musik">♫ Christmas Vibes · Originalton</p>
+    </div>
+    <div class="tt-balken" id="tt-balken"></div>
+  </div>
+</div>
+<canvas id="konfetti"></canvas>
 <script>
 (() => {
   // Anordnung der Türchen (3 Spalten, 7 Reihen).
@@ -272,6 +332,10 @@
     return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   };
   let key;
+  async function oeffneBytes(datei) {
+    const roh = b64((await (await fetch(datei, { cache: 'no-cache' })).text()).trim());
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: roh.slice(0, 12) }, key, roh.slice(12)));
+  }
   async function oeffne(datei) {
     const roh = b64((await (await fetch(datei, { cache: 'no-cache' })).text()).trim());
     const klar = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: roh.slice(0, 12) }, key, roh.slice(12));
@@ -307,7 +371,10 @@
   }
 
   function klick(z, tag) {
-    if (offen.has(tag)) { karte(tag); return; }
+    if (offen.has(tag)) {
+      if (daten.tage[tag].video) { videoVorbereiten(tag); explosion(z); videoZeigen(tag); return; }
+      karte(tag); return;
+    }
     if (!darfOeffnen(tag)) {
       const n = tageBis(tag);
       toast(n === 1 ? 'Morgen darfst du hier rein 🤫' : n ? `Noch ${n} Mal schlafen 😴` : 'Noch ein bisschen Geduld 🤫');
@@ -317,6 +384,7 @@
     offen.add(tag); merken();
     z.classList.remove('heute');
     z.classList.add('offen');
+    if (daten.tage[tag].video) { videoVorbereiten(tag); explosion(z); setTimeout(() => videoZeigen(tag), 950); return; }
     setTimeout(() => karte(tag), 950);
   }
 
@@ -338,6 +406,111 @@
   $('k-zu').addEventListener('click', zu);
   $('overlay').addEventListener('click', (ev) => { if (ev.target.id === 'overlay') zu(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') zu(); });
+
+
+  // ---------- Video-Türchen ----------
+  const videos = {}, fertig = {};
+  function videoLaden(tag) {
+    if (!videos[tag]) videos[tag] = oeffneBytes(`video-${tag}.txt`).then((b) => (fertig[tag] = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))));
+    return videos[tag];
+  }
+  const vid = $('tt-video');
+  let vidTag = null;
+  // Im Klick selbst einmal anspielen, damit der Browser später Ton erlaubt.
+  function videoVorbereiten(tag) {
+    videoLaden(tag).catch(() => {});
+    vid.muted = false;
+    if (fertig[tag] && vid.dataset.tag !== String(tag)) { vid.src = fertig[tag]; vid.dataset.tag = String(tag); }
+    if (vid.dataset.tag === String(tag)) { vid.play().then(() => vid.pause()).catch(() => {}); }
+  }
+  async function videoZeigen(tag) {
+    $('tt').classList.add('da'); $('tt-laden').hidden = false; $('tt-play').classList.remove('da');
+    try {
+      const url = await videoLaden(tag);
+      if (vid.dataset.tag !== String(tag)) { vid.src = url; vid.dataset.tag = String(tag); }
+      vidTag = tag; vid.currentTime = 0; $('tt-laden').hidden = true;
+      await vid.play();
+      regen();
+    } catch (e) { $('tt-laden').hidden = true; $('tt-play').classList.add('da'); }
+  }
+  vid.addEventListener('click', () => { if (vid.paused) { vid.play(); $('tt-play').classList.remove('da'); } else { vid.pause(); $('tt-play').classList.add('da'); } });
+  $('tt-play').addEventListener('click', () => { vid.play(); $('tt-play').classList.remove('da'); regen(); });
+  vid.addEventListener('ended', () => { vid.currentTime = 0; vid.play().catch(() => {}); });
+  vid.addEventListener('timeupdate', () => { $('tt-balken').style.width = (100 * vid.currentTime / (vid.duration || 1)) + '%'; });
+  let letzterTipp = 0;
+  $('handy').addEventListener('pointerdown', (ev) => {
+    const jetzt = Date.now();
+    if (jetzt - letzterTipp < 300) herz(ev);
+    letzterTipp = jetzt;
+  });
+  function herz(ev) {
+    const h = $('handy'), r = h.getBoundingClientRect(), e = document.createElement('div');
+    e.className = 'gross-herz'; e.textContent = '❤️';
+    e.style.left = (ev.clientX - r.left) + 'px'; e.style.top = (ev.clientY - r.top) + 'px';
+    h.appendChild(e); setTimeout(() => e.remove(), 950);
+    $('tt-herz').classList.add('an'); $('tt-herz').querySelector('.ico').textContent = '❤️'; $('tt-zahl').textContent = '1 Mio';
+  }
+  $('tt-herz').addEventListener('click', (ev) => { ev.stopPropagation(); herz(ev); });
+  const ttZu = () => { $('tt').classList.remove('da'); vid.pause(); };
+  $('tt-zu').addEventListener('click', ttZu);
+  $('tt').addEventListener('click', (ev) => { if (ev.target.id === 'tt') ttZu(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') ttZu(); });
+
+  // ---------- Konfetti, Weihnachtskugeln, Schneeflocken ----------
+  const kc = $('konfetti'), kx = kc.getContext('2d');
+  let teile = [], laeuft = false;
+  const FARBEN = ['#e63950', '#f6c445', '#2fbf71', '#4aa3ff', '#ff7ac6', '#ffffff', '#e9c46a'];
+  function kGroesse() { kc.width = innerWidth * devicePixelRatio; kc.height = innerHeight * devicePixelRatio; kx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+  addEventListener('resize', kGroesse); kGroesse();
+  function teil(x, y, schuss) {
+    const art = Math.random(), w = zufall(0, 6.28), v = schuss ? zufall(6, 17) : zufall(1, 3);
+    return { x, y, vx: Math.cos(w) * v * (schuss ? 1 : .3), vy: schuss ? -Math.abs(Math.sin(w) * v) - zufall(2, 6) : zufall(1.5, 3.5),
+      art: art < .6 ? 'k' : art < .8 ? 'kugel' : 'flocke', f: FARBEN[Math.floor(Math.random() * FARBEN.length)],
+      g: art < .6 ? zufall(6, 11) : art < .8 ? zufall(9, 15) : zufall(14, 24), d: zufall(0, 6.28), dv: zufall(-.25, .25), t: 0 };
+  }
+  function explosion(z) {
+    const r = z.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let i = 0; i < 170; i++) teile.push(teil(x, y, true));
+    for (let i = 0; i < 70; i++) teile.push(teil(zufall(0, innerWidth), zufall(-200, -10), false));
+    if (!laeuft) { laeuft = true; requestAnimationFrame(malen); }
+  }
+  function regen() {
+    let n = 0; const iv = setInterval(() => {
+      for (let i = 0; i < 10; i++) teile.push(teil(zufall(0, innerWidth), -20, false));
+      if (++n > 25) clearInterval(iv);
+      if (!laeuft) { laeuft = true; requestAnimationFrame(malen); }
+    }, 120);
+  }
+  function malen() {
+    kx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of teile) {
+      p.t++; p.vy += p.art === 'k' ? .25 : .18; p.vx *= .985; p.vy = Math.min(p.vy, p.art === 'k' ? 4.5 : 5.5);
+      p.x += p.vx + Math.sin(p.t / 14 + p.d) * .6; p.y += p.vy; p.d += p.dv;
+      kx.save(); kx.translate(p.x, p.y); kx.rotate(p.d);
+      if (p.art === 'k') { kx.fillStyle = p.f; kx.fillRect(-p.g / 2, -p.g / 4, p.g, p.g / 2); }
+      else if (p.art === 'kugel') {
+        kx.rotate(-p.d * .8);
+        const gr = kx.createRadialGradient(-p.g * .35, -p.g * .35, p.g * .1, 0, 0, p.g);
+        gr.addColorStop(0, '#fff'); gr.addColorStop(.25, p.f === '#ffffff' ? '#c0392b' : p.f); gr.addColorStop(1, 'rgba(0,0,0,.55)');
+        kx.fillStyle = gr; kx.beginPath(); kx.arc(0, 0, p.g, 0, 6.28); kx.fill();
+        kx.fillStyle = '#d4af37'; kx.fillRect(-p.g * .3, -p.g * 1.25, p.g * .6, p.g * .35);
+        kx.strokeStyle = '#d4af37'; kx.lineWidth = 1.5; kx.beginPath(); kx.arc(0, -p.g * 1.35, p.g * .18, 0, 6.28); kx.stroke();
+      } else {
+        kx.strokeStyle = '#fff'; kx.lineWidth = 2; kx.lineCap = 'round'; kx.shadowColor = 'rgba(120,170,220,.9)'; kx.shadowBlur = 6;
+        kx.beginPath();
+        for (let a = 0; a < 6; a++) {
+          const w = a * Math.PI / 3, l = p.g / 2;
+          kx.moveTo(0, 0); kx.lineTo(Math.cos(w) * l, Math.sin(w) * l);
+          kx.moveTo(Math.cos(w) * l * .55, Math.sin(w) * l * .55); kx.lineTo(Math.cos(w + .5) * l * .8, Math.sin(w + .5) * l * .8);
+          kx.moveTo(Math.cos(w) * l * .55, Math.sin(w) * l * .55); kx.lineTo(Math.cos(w - .5) * l * .8, Math.sin(w - .5) * l * .8);
+        }
+        kx.stroke();
+      }
+      kx.restore();
+    }
+    teile = teile.filter((p) => p.y < innerHeight + 60);
+    if (teile.length) requestAnimationFrame(malen); else { laeuft = false; kx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
 
   // ---------- Schnee im Hintergrund ----------
   const zufall = (a, b) => a + Math.random() * (b - a);
@@ -382,6 +555,7 @@
     } catch (e) { $('fehler').hidden = false; return; }
     bauen();
     bildLaden().catch(() => {});
+    Object.keys(daten.tage).filter((t) => daten.tage[t].video && darfOeffnen(Number(t))).forEach((t) => videoLaden(t).catch(() => {}));
   })();
 })();
 </script>
