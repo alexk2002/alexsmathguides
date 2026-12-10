@@ -243,21 +243,7 @@
     <video id="tt-video" playsinline webkit-playsinline preload="auto"></video>
     <div class="tt-laden" id="tt-laden">Wird ausgepackt … 🎁</div>
     <div class="tt-play" id="tt-play">▶</div>
-    <div class="tt-oben"><span>Folge ich</span>Für dich</div>
     <button class="tt-zu" id="tt-zu" type="button" aria-label="Schließen">✕</button>
-    <div class="tt-seite">
-      <div><span class="ava">🎄</span></div>
-      <div class="herz" id="tt-herz"><span class="ico">🤍</span><span id="tt-zahl">999k</span></div>
-      <div><span class="ico">💬</span><span>2412</span></div>
-      <div><span class="ico">🔖</span><span>24</span></div>
-      <div><span class="ico">↪️</span><span>Teilen</span></div>
-    </div>
-    <div class="tt-unten">
-      <b>@goofysue.alex</b>
-      <p>Türchen 10 🎄 unser Jahr in 30 Sekunden ❤️ #adventskalender #wir</p>
-      <p class="tt-musik">♫ Christmas Vibes · Originalton</p>
-    </div>
-    <div class="tt-balken" id="tt-balken"></div>
   </div>
 </div>
 <canvas id="konfetti"></canvas>
@@ -437,21 +423,6 @@
   vid.addEventListener('click', () => { if (vid.paused) { vid.play(); $('tt-play').classList.remove('da'); } else { vid.pause(); $('tt-play').classList.add('da'); } });
   $('tt-play').addEventListener('click', () => { vid.play(); $('tt-play').classList.remove('da'); regen(); });
   vid.addEventListener('ended', () => { vid.currentTime = 0; vid.play().catch(() => {}); });
-  vid.addEventListener('timeupdate', () => { $('tt-balken').style.width = (100 * vid.currentTime / (vid.duration || 1)) + '%'; });
-  let letzterTipp = 0;
-  $('handy').addEventListener('pointerdown', (ev) => {
-    const jetzt = Date.now();
-    if (jetzt - letzterTipp < 300) herz(ev);
-    letzterTipp = jetzt;
-  });
-  function herz(ev) {
-    const h = $('handy'), r = h.getBoundingClientRect(), e = document.createElement('div');
-    e.className = 'gross-herz'; e.textContent = '❤️';
-    e.style.left = (ev.clientX - r.left) + 'px'; e.style.top = (ev.clientY - r.top) + 'px';
-    h.appendChild(e); setTimeout(() => e.remove(), 950);
-    $('tt-herz').classList.add('an'); $('tt-herz').querySelector('.ico').textContent = '❤️'; $('tt-zahl').textContent = '1 Mio';
-  }
-  $('tt-herz').addEventListener('click', (ev) => { ev.stopPropagation(); herz(ev); });
   const ttZu = () => { $('tt').classList.remove('da'); vid.pause(); };
   $('tt-zu').addEventListener('click', ttZu);
   $('tt').addEventListener('click', (ev) => { if (ev.target.id === 'tt') ttZu(); });
