@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b2a4a">
+  <title>Mathe-Skripte als PDF: Analysis, Geometrie, Stochastik, Klasse 5 bis 10 | alexsmathguides</title>
+  <meta name="description" content="Ausführliche Mathe-Skripte als PDF zum Download: Analysis, Analytische Geometrie und Stochastik fürs Abi sowie der Stoff der Klassen 5 bis 10. Mit Regeln, typischen Fehlern und vorgerechneten Beispielen. Je 10 €, alle drei Oberstufen-Skripte für 25 €.">
+  <link rel="canonical" href="https://alexsmathguides.de/skripte.html">
+  <meta property="og:title" content="Mathe-Skripte als PDF | alexsmathguides">
+  <meta property="og:description" content="Analysis, Geometrie, Stochastik und Klasse 5 bis 10: ausführliche Skripte mit vorgerechneten Beispielen zum Download.">
+  <meta property="og:image" content="https://alexsmathguides.de/img/skripte/cover-analysis.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .sk-hero { padding: 72px 0 40px; background: linear-gradient(180deg, var(--surface) 0%, #fff 100%); }
+    .sk-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .sk-kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); background: var(--accent); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .sk-hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; color: var(--primary); margin: 0 0 18px; letter-spacing: -.02em; }
+    .sk-hero p.sub { font-size: 18px; color: var(--muted); max-width: 54ch; margin: 0 0 22px; }
+    .sk-punkte { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+    .sk-punkte li { padding-left: 30px; position: relative; color: var(--text); }
+    .sk-punkte li::before { content: "✓"; position: absolute; left: 0; top: -2px; font-family: Kalam, cursive; font-size: 20px; color: #c8412b; }
+    .sk-stapel { position: relative; height: 430px; }
+    .sk-stapel img { position: absolute; width: 230px; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--line); background: #fff; }
+    .sk-stapel img:nth-child(1) { left: 0; top: 40px; transform: rotate(-7deg); }
+    .sk-stapel img:nth-child(2) { left: 90px; top: 10px; transform: rotate(-1deg); z-index: 2; }
+    .sk-stapel img:nth-child(3) { left: 185px; top: 50px; transform: rotate(6deg); z-index: 1; }
+    .sk-hand { font-family: Kalam, cursive; color: #c8412b; font-size: 21px; transform: rotate(-3deg); display: inline-block; }
+
+    .sk-produkte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 28px; }
+    .sk-karte { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(11,42,74,.05); }
+    .sk-karte img { width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 14px; aspect-ratio: 210 / 297; object-fit: cover; }
+    .sk-karte .stufe { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .sk-karte h3 { margin: 0 0 8px; color: var(--primary); font-size: 20px; }
+    .sk-karte p { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; flex: 1; }
+    .sk-karte .preis { font-size: 26px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .sk-karte .preis span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .sk-karte .btn { width: 100%; text-align: center; }
+
+    .sk-paket { margin-top: 30px; background: var(--primary); color: #fff; border-radius: 22px; padding: 34px 36px; display: grid; grid-template-columns: auto 1fr auto; gap: 34px; align-items: center; }
+    .sk-paket .bilder { display: flex; }
+    .sk-paket .bilder img { width: 96px; border-radius: 6px; border: 2px solid rgba(255,255,255,.25); margin-right: -30px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    .sk-paket .bilder img:nth-child(2) { transform: translateY(-8px); }
+    .sk-paket h3 { color: #fff; margin: 0 0 6px; font-size: 24px; }
+    .sk-paket p { color: rgba(255,255,255,.82); margin: 0; }
+    .sk-paket .rechts { text-align: center; }
+    .sk-paket .alt { text-decoration: line-through; color: rgba(255,255,255,.6); font-weight: 600; }
+    .sk-paket .neu { font-size: 38px; font-weight: 800; display: block; line-height: 1.1; margin-bottom: 10px; }
+    .sk-paket .btn { background: #ffd66e; color: var(--primary); border: 0; }
+
+    .sk-vorschau { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 26px; }
+    .sk-vorschau figure { margin: 0; }
+    .sk-vorschau img { width: 100%; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(11,42,74,.07); }
+    .sk-vorschau figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+    .sk-kasse { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; box-shadow: var(--shadow); }
+    .sk-kasse h2 { margin-top: 0; color: var(--primary); }
+    .sk-wahl { display: grid; gap: 10px; margin: 18px 0 22px; }
+    .sk-wahl label { display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 16px; cursor: pointer; }
+    .sk-wahl label:has(input:checked) { border-color: var(--primary); background: var(--surface); }
+    .sk-wahl input { accent-color: var(--primary); width: 18px; height: 18px; }
+    .sk-wahl .name { flex: 1; font-weight: 600; }
+    .sk-wahl .p { font-weight: 800; color: var(--primary); }
+    .sk-wahl .spar { font-size: 12px; font-weight: 700; background: #ffd66e; color: var(--primary); padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+    .sk-verzicht { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .sk-verzicht input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--primary); }
+    .sk-kasse .btn { width: 100%; font-size: 17px; padding: 15px; }
+    .sk-fehler { display: none; background: #fff6f4; border: 1.5px solid #c8412b; color: #8a2a1b; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 15px; }
+    .sk-klein { font-size: 13px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    .sk-faq { max-width: 760px; margin: 0 auto; }
+    .sk-faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .sk-faq summary { font-weight: 700; cursor: pointer; color: var(--primary); }
+    .sk-faq p { color: var(--muted); margin: 10px 0 0; }
+
+    @media (max-width: 960px) {
+      .sk-hero-grid { grid-template-columns: 1fr; }
+      .sk-stapel { height: 360px; max-width: 420px; margin: 0 auto; }
+      .sk-stapel img { width: 190px; }
+      .sk-produkte, .sk-vorschau { grid-template-columns: 1fr 1fr; }
+      .sk-paket { grid-template-columns: 1fr; text-align: center; }
+      .sk-paket .bilder { justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .sk-produkte, .sk-vorschau { grid-template-columns: 1fr; }
+      .sk-kasse { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <svg class="brand-logo" viewBox="-2 7 94 84" aria-hidden="true" focusable="false">
+                  <g class="geo-arm">
+                    <path d="M 20 44 Q 6 36 4 22" fill="none" stroke="#0b2a4a"
+                          stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <path d="M 16 14 L 16 84 L 86 84 Z" fill="#fff" stroke="#0b2a4a"
+                        stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+                  <g stroke="#0b2a4a" stroke-width="3.4" stroke-linecap="round" opacity=".85">
+                    <line x1="16" y1="26" x2="25" y2="26"/><line x1="16" y1="38" x2="23" y2="38"/>
+                    <line x1="16" y1="50" x2="25" y2="50"/><line x1="16" y1="62" x2="23" y2="62"/>
+                    <line x1="34" y1="84" x2="34" y2="80"/><line x1="46" y1="84" x2="46" y2="81"/>
+                    <line x1="58" y1="84" x2="58" y2="76"/><line x1="70" y1="84" x2="70" y2="78"/>
+                  </g>
+                  <g class="geo-augen">
+                    <circle cx="34" cy="60" r="4.4" fill="#0b2a4a"/>
+                    <circle cx="51" cy="60" r="4.4" fill="#0b2a4a"/>
+                  </g>
+                  <path d="M 33 69 Q 42.5 76 52 69" fill="none" stroke="#0b2a4a"
+                        stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+        <span>alexsmathguides</span>
+      </a>
+      <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="hauptmenue">
+        <a href="index.html">Live Abitur Bootcamp 2027</a>
+        <a href="nachhilfe.html">1:1 Nachhilfe</a>
+        <a href="abitur-kurs.html">Abitur Kurs</a>
+        <a href="skripte.html" style="color: var(--primary); font-weight: 600;">Mathe-Skripte</a>
+        <a href="tutor-werden.html">Tutor werden</a>
+        <a href="https://kurs.alexsmathguides.de/login">Login</a>
+        <a class="nav-cta" href="#kasse">Skript kaufen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="sk-hero">
+      <div class="container sk-hero-grid">
+        <div>
+          <span class="sk-kicker">Mathe-Skripte als PDF</span>
+          <h1>Der ganze Stoff. Sauber erklärt. Zum Nachschlagen.</h1>
+          <p class="sub">Ausführliche Skripte für Analysis, Geometrie und Stochastik im Abi und für den Stoff der Klassen 5 bis 10. Jede Regel mit vorgerechnetem Beispiel, so aufgeschrieben, wie du es in der Klausur auch machst.</p>
+          <ul class="sk-punkte">
+            <li><strong>Jeweils 26 bis 36 Seiten</strong> mit Regeln, Formeln und Schritt-für-Schritt-Beispielen</li>
+            <li><strong>30 bis 40 Übungsaufgaben</strong> pro Skript, alle mit ausführlich vorgerechneter Lösung</li>
+            <li><strong>Typische Fehler</strong> und Tipps, damit dir keine Punkte verloren gehen</li>
+            <li><strong>Sofort als PDF</strong> zum Download, zum Ausdrucken oder fürs Handy</li>
+          </ul>
+          <a class="btn btn-primary" href="#produkte">Skripte ansehen</a>
+          <span class="sk-hand" style="margin-left:16px;">ab 10 €</span>
+        </div>
+        <div class="sk-stapel" aria-hidden="true">
+          <img src="img/skripte/cover-stochastik.webp" alt="" width="230" height="325">
+          <img src="img/skripte/cover-analysis.webp" alt="" width="230" height="325">
+          <img src="img/skripte/cover-geometrie.webp" alt="" width="230" height="325">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="produkte">
+      <div class="container">
+        <h2 class="section-title">Wähle dein Skript</h2>
+        <div class="sk-produkte">
+          <article class="sk-karte">
+            <img src="img/skripte/cover-unterstufe.webp" alt="Cover des Skripts Mathe Klasse 5 bis 10" loading="lazy" width="230" height="325">
+            <div class="stufe">Klasse 5 bis 10</div>
+            <h3>Mathe Klasse 5 bis 10</h3>
+            <p>Brüche, Prozente, Gleichungen, lineare und quadratische Funktionen, Geometrie, Pythagoras, Trigonometrie, Strahlensätze, Wachstum, Daten und Zufall. Mit 40 Übungsaufgaben und einer Prüfungsaufgabe. 27 Seiten.</p>
+            <div class="preis">10&nbsp;€ <span>einmalig</span></div>
+            <a class="btn btn-secondary" href="#kasse" data-produkt="unterstufe">Auswählen</a>
+          </article>
+          <article class="sk-karte">
+            <img src="img/skripte/cover-analysis.webp" alt="Cover des Skripts Analysis" loading="lazy" width="230" height="325">
+            <div class="stufe">Oberstufe · Abi</div>
+            <h3>Analysis</h3>
+            <p>Ableitungen, Kurvendiskussion, Tangenten, Extremwert- und Steckbriefaufgaben, Integrale, Integrationsmethoden, e und ln, Sinus und Kosinus, Wachstum, Funktionenscharen. Mit 36 Übungsaufgaben und einer Abi-Musteraufgabe. 36 Seiten.</p>
+            <div class="preis">10&nbsp;€ <span>einmalig</span></div>
+            <a class="btn btn-secondary" href="#kasse" data-produkt="analysis">Auswählen</a>
+          </article>
+          <article class="sk-karte">
+            <img src="img/skripte/cover-geometrie.webp" alt="Cover des Skripts Analytische Geometrie" loading="lazy" width="230" height="325">
+            <div class="stufe">Oberstufe · Abi</div>
+            <h3>Analytische Geometrie</h3>
+            <p>Vektoren, Skalar- und Kreuzprodukt, Geraden, Ebenen, Lagebeziehungen, Abstände, Winkel, Spiegelungen und Sachaufgaben. Mit 30 Übungsaufgaben und einer Abi-Musteraufgabe. 29 Seiten.</p>
+            <div class="preis">10&nbsp;€ <span>einmalig</span></div>
+            <a class="btn btn-secondary" href="#kasse" data-produkt="geometrie">Auswählen</a>
+          </article>
+          <article class="sk-karte">
+            <img src="img/skripte/cover-stochastik.webp" alt="Cover des Skripts Stochastik" loading="lazy" width="230" height="325">
+            <div class="stufe">Oberstufe · Abi</div>
+            <h3>Stochastik</h3>
+            <p>Baumdiagramme, Vierfeldertafel, bedingte Wahrscheinlichkeit, Kombinatorik, Binomialverteilung, Sigma-Regeln, Normalverteilung, Hypothesentests. Mit 30 Übungsaufgaben und einer Abi-Musteraufgabe. 26 Seiten.</p>
+            <div class="preis">10&nbsp;€ <span>einmalig</span></div>
+            <a class="btn btn-secondary" href="#kasse" data-produkt="stochastik">Auswählen</a>
+          </article>
+        </div>
+
+        <div class="sk-paket">
+          <div class="bilder" aria-hidden="true">
+            <img src="img/skripte/cover-analysis.webp" alt="" loading="lazy">
+            <img src="img/skripte/cover-geometrie.webp" alt="" loading="lazy">
+            <img src="img/skripte/cover-stochastik.webp" alt="" loading="lazy">
+          </div>
+          <div>
+            <h3>Oberstufen-Paket: alle drei Abi-Skripte</h3>
+            <p>Analysis, Analytische Geometrie und Stochastik zusammen. Damit hast du den kompletten Mathe-Abistoff auf über 90 Seiten, mit 96 Übungsaufgaben und drei Abi-Musteraufgaben samt Lösungen.</p>
+          </div>
+          <div class="rechts">
+            <span class="alt">30&nbsp;€</span>
+            <span class="neu">25&nbsp;€</span>
+            <a class="btn" href="#kasse" data-produkt="paket">Paket auswählen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--surface);">
+      <div class="container">
+        <h2 class="section-title">Ein Blick ins Skript</h2>
+        <p style="text-align:center; color: var(--muted); max-width: 60ch; margin: 0 auto;">Regeln zum Merken, Beispiele in Handschrift auf Karopapier, typische Fehler, Tipps von Geodreiecki und nach jedem Kapitel Übungsaufgaben mit Lösungen.</p>
+        <div class="sk-vorschau">
+          <figure><img src="img/skripte/vorschau-unterstufe.webp" alt="Beispielseite aus dem Skript Klasse 5 bis 10" loading="lazy"><figcaption>Klasse 5 bis 10: Lineare Funktionen</figcaption></figure>
+          <figure><img src="img/skripte/vorschau-analysis.webp" alt="Beispielseite aus dem Skript Analysis" loading="lazy"><figcaption>Analysis: Kurvendiskussion</figcaption></figure>
+          <figure><img src="img/skripte/vorschau-geometrie.webp" alt="Abi-Musteraufgabe aus dem Skript Geometrie" loading="lazy"><figcaption>Geometrie: Abi-Musteraufgabe mit Lösung</figcaption></figure>
+          <figure><img src="img/skripte/vorschau-stochastik.webp" alt="Beispielseite aus dem Skript Stochastik" loading="lazy"><figcaption>Stochastik: Binomialverteilung</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kasse">
+      <div class="container">
+        <form class="sk-kasse" id="kasse-form" method="post" action="https://kurs.alexsmathguides.de/skripte/kaufen">
+          <h2>Kaufen und sofort herunterladen</h2>
+          <div class="sk-fehler" id="sk-fehler" role="alert"></div>
+          <div class="sk-wahl">
+            <label><input type="radio" name="produkt" value="paket" checked><span class="name">Oberstufen-Paket (Analysis, Geometrie, Stochastik)<span class="spar">5 € gespart</span></span><span class="p">25&nbsp;€</span></label>
+            <label><input type="radio" name="produkt" value="analysis"><span class="name">Analysis</span><span class="p">10&nbsp;€</span></label>
+            <label><input type="radio" name="produkt" value="geometrie"><span class="name">Analytische Geometrie</span><span class="p">10&nbsp;€</span></label>
+            <label><input type="radio" name="produkt" value="stochastik"><span class="name">Stochastik</span><span class="p">10&nbsp;€</span></label>
+            <label><input type="radio" name="produkt" value="unterstufe"><span class="name">Mathe Klasse 5 bis 10</span><span class="p">10&nbsp;€</span></label>
+          </div>
+          <label class="sk-verzicht">
+            <input type="checkbox" name="verzicht" value="1" required>
+            <span>Ich stimme ausdrücklich zu, dass der Download sofort nach der Zahlung bereitgestellt wird. Mir ist bekannt, dass ich dadurch mein <a href="widerruf.html">Widerrufsrecht</a> verliere.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Weiter zur Zahlung</button>
+          <p class="sk-klein">Sichere Zahlung über Stripe. Die Rechnung kommt per Mail.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--surface);">
+      <div class="container">
+        <h2 class="section-title">Häufige Fragen</h2>
+        <div class="sk-faq">
+          <details><summary>Wie bekomme ich das Skript?</summary><p>Direkt nach der Zahlung siehst du einen Download-Knopf. Zusätzlich bekommst du eine Mail mit deinem persönlichen Download-Link, den du auch später noch nutzen kannst.</p></details>
+          <details><summary>Kann ich die PDF ausdrucken oder aufs Handy laden?</summary><p>Ja. Die Skripte sind im A4-Format gesetzt und lassen sich gut drucken. Auf Handy und Tablet kannst du sie mit jeder PDF-App öffnen.</p></details>
+          <details><summary>Für welches Bundesland passen die Skripte?</summary><p>Die Oberstufen-Skripte decken den Stoff ab, der im Mathe-Abi bundesweit gefragt ist, für Grund- und Leistungskurs. Einzelne Themen wie Rotationskörper oder Kugeln sind nicht überall Pflicht. Das Skript für Klasse 5 bis 10 folgt dem üblichen Lehrplan bis zum Ende der Mittelstufe.</p></details>
+          <details><summary>Was ist der Unterschied zum Abi-Kurs?</summary><p>Die Skripte sind zum Nachschlagen und Wiederholen gemacht. Der <a href="abitur-kurs.html">Abi-Kurs</a> ist zum Lernen: mit Erklärvideos, Quizzes, Minispielen und Probeklausuren. Viele nutzen beides zusammen.</p></details>
+          <details><summary>Darf ich das Skript weitergeben?</summary><p>Das Skript ist für deinen persönlichen Gebrauch bestimmt. Bitte teile es nicht öffentlich und lade es nicht woanders hoch.</p></details>
+          <details><summary>Ich habe einen Rabattcode. Wo gebe ich ihn ein?</summary><p>Auf der Zahlungsseite von Stripe gibt es ein Feld für Gutscheincodes.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 alexsmathguides – Online Mathe Nachhilfe von Alexander Kleymann.</p>
+      <div class="footer-links">
+        <a class="fuss-login" href="https://kurs.alexsmathguides.de/login">Zum Kurs einloggen</a>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/widerruf.html">Widerruf</a>
+        <a href="/kuendigen.html">Verträge kündigen</a>
+        <a href="/agb.html">AGB</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/menue.js" defer></script>
+  <script>
+    // Kauf: normaler POST an den Kursserver (server/routes/skripte.js), der leitet zu
+    // Stripe weiter. Preise muessen zu server/lib/skripte.js passen.
+    (function () {
+      var lokal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var form = document.getElementById('kasse-form');
+      if (lokal) form.action = 'http://localhost:3999/skripte/kaufen';
+
+      // Klick auf eine Karte waehlt das Produkt in der Kasse vor.
+      document.querySelectorAll('[data-produkt]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var r = form.querySelector('input[name=produkt][value="' + a.getAttribute('data-produkt') + '"]');
+          if (r) r.checked = true;
+        });
+      });
+
+      var texte = {
+        verzicht: 'Bitte bestätige kurz das Häkchen unten, damit wir dir den Download direkt bereitstellen dürfen.',
+        produkt: 'Bitte wähle ein Skript aus.',
+        technik: 'Die Kasse konnte gerade nicht geöffnet werden. Versuch es bitte gleich noch einmal oder schreib uns an kontakt@alexsmathguides.de.'
+      };
+      var f = new URLSearchParams(location.search).get('fehler');
+      if (f && texte[f]) {
+        var box = document.getElementById('sk-fehler');
+        box.textContent = texte[f];
+        box.style.display = 'block';
+        document.getElementById('kasse').scrollIntoView();
+      }
+    })();
+  </script>
+</body>
+</html>
