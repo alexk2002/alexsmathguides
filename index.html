@@ -1529,6 +1529,126 @@
       zeigen();
     })();
   </script>
+  <script>
+    // Formel-Hintergrund: Maske mit Loechern dort, wo Text oder Bilder stehen.
+    (function () {
+      var LUFT = 24;      // Abstand um jeden Textkasten
+      var WEICH = 26;     // weicher Rand, damit keine harten Kanten entstehen
+      // Auf dem Handy fuellt Text fast die ganze Breite. Mit demselben Abstand wie
+      // am Rechner bliebe von der Kachel kaum etwas stehen, und das Wenige waeren
+      // angeschnittene Reste. Enger gefasst ueberleben ganze Formeln in den Luecken
+      // zwischen den Bloecken -- und genau die sollen zu sehen sein.
+      function masseSetzen() {
+        var schmal = window.innerWidth <= 620;
+        LUFT  = schmal ? 9  : 24;
+        WEICH = schmal ? 13 : 26;
+      }
+      var SKALA = 0.5;    // Maske in halber Aufloesung, das reicht voellig
+
+      function kaestenIn(abschnitt) {
+        var aus = [];
+        var alle = abschnitt.querySelectorAll('*');
+        for (var i = 0; i < alle.length; i++) {
+          var el = alle[i];
+          var cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          for (var j = 0; j < el.childNodes.length; j++) {
+            var n = el.childNodes[j];
+            if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+            var rg = document.createRange();
+            rg.selectNodeContents(n);
+            var zeilen = rg.getClientRects();
+            for (var k = 0; k < zeilen.length; k++) {
+              if (zeilen[k].width > 2 && zeilen[k].height > 2) aus.push(zeilen[k]);
+            }
+          }
+          if (/^(IMG|SVG|VIDEO|CANVAS|INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName)) {
+            var r = el.getBoundingClientRect();
+            if (r.width > 2 && r.height > 2) aus.push(r);
+          }
+        }
+        return aus;
+      }
+
+      function maskeFuer(abschnitt) {
+        masseSetzen();
+        var ab = abschnitt.getBoundingClientRect();
+        if (ab.width < 10 || ab.height < 10) return null;
+        var c = document.createElement('canvas');
+        c.width  = Math.max(1, Math.round(ab.width  * SKALA));
+        c.height = Math.max(1, Math.round(ab.height * SKALA));
+        var g = c.getContext('2d');
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, c.width, c.height);
+        var kaesten = kaestenIn(abschnitt);
+        if (!kaesten.length) return null;
+        g.globalCompositeOperation = 'destination-out';
+        g.fillStyle = '#000';
+        // Zwei Durchgaenge: erst der harte Kern, damit unter Text wirklich
+        // nichts stehen bleibt. Ein einzelner weichgezeichneter Kasten
+        // radiert die Mitte nur zu etwa 84 Prozent aus.
+        for (var d = 0; d < 2; d++) {
+          if ('filter' in g) g.filter = d === 0 ? 'none' : 'blur(' + (WEICH * SKALA) + 'px)';
+          for (var i = 0; i < kaesten.length; i++) {
+            var r = kaesten[i];
+            g.fillRect((r.left - ab.left - LUFT) * SKALA, (r.top - ab.top - LUFT) * SKALA,
+                       (r.width + LUFT * 2) * SKALA, (r.height + LUFT * 2) * SKALA);
+          }
+        }
+        if ('filter' in g) g.filter = 'none';
+        return c.toDataURL('image/png');
+      }
+
+      // Billig: nur der Kachelversatz. Laeuft sofort bei jeder Verschiebung,
+      // damit an den Abschnittsgrenzen nie eine Naht sichtbar wird.
+      function kachelhoehe() {
+        var v = getComputedStyle(document.documentElement)
+                  .getPropertyValue('--muster-hoehe');
+        return parseFloat(v) || 930;
+      }
+
+      function versaetze() {
+        var y = window.pageYOffset;
+        var h = kachelhoehe();
+        var liste = document.querySelectorAll('section');
+        for (var i = 0; i < liste.length; i++) {
+          var oben = liste[i].getBoundingClientRect().top + y;
+          liste[i].style.setProperty('--muster-y', -(oben % h) + 'px');
+        }
+      }
+
+      // Teuer: die Masken neu zeichnen. Nur gebuendelt.
+      var laeuft = false;
+      function bauen() {
+        if (laeuft) return;
+        laeuft = true;
+        versaetze();
+        var liste = document.querySelectorAll('section');
+        for (var i = 0; i < liste.length; i++) {
+          var d = maskeFuer(liste[i]);
+          if (d) liste[i].style.setProperty('--muster-maske', 'url(' + d + ')');
+        }
+        laeuft = false;
+      }
+
+      var timer;
+      function spaeter() { versaetze(); clearTimeout(timer); timer = setTimeout(bauen, 120); }
+
+      bauen();
+      window.addEventListener('load', spaeter);
+      window.addEventListener('resize', spaeter);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(spaeter);
+      document.addEventListener('toggle', spaeter, true);   // aufklappbare Fragen
+      // Nachladende Bilder verschieben Abschnitte noch nach dem load-Ereignis.
+      // Ohne das waeren die Versaetze veraltet und das Muster bekaeme eine Naht.
+      if (window.ResizeObserver) {
+        var beo = new ResizeObserver(spaeter);
+        beo.observe(document.body);
+        var abschnitte = document.querySelectorAll('section');
+        for (var i = 0; i < abschnitte.length; i++) beo.observe(abschnitte[i]);
+      }
+    })();
+  </script>
   <script src="/menue.js" defer></script>
 </body>
 </html>
