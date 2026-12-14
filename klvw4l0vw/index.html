@@ -154,6 +154,12 @@
     box-shadow: 0 6px 18px rgba(142,27,43,.4);
   }
 
+  .karte .k-pdf {
+    display: block; margin: 18px auto 0; background: #fff; color: #8e1b2b;
+    box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgba(154,115,34,.3);
+  }
+  .karte .k-pdf[hidden] { display: none; }
+
   .fehler { position: relative; z-index: 1; text-align: center; color: var(--gold-hell); font-family: Georgia, serif; font-size: 1.1rem; }
 
   /* ---------- Video-Türchen (TikTok-Stil) ---------- */
@@ -234,6 +240,7 @@
   <div class="karte" role="dialog" aria-modal="true">
     <div class="datum" id="k-datum"></div>
     <div class="text" id="k-text"></div>
+    <button id="k-pdf" class="k-pdf" type="button" hidden>⬇ Download</button>
     <button id="k-zu" type="button">❤ Schließen</button>
   </div>
 </div>
@@ -387,8 +394,22 @@
   function karte(tag) {
     $('k-datum').textContent = `${tag}. Dezember`;
     $('k-text').textContent = daten.tage[tag].text;
+    $('k-pdf').hidden = !daten.tage[tag].pdf;
+    $('k-pdf').dataset.tag = String(tag);
     $('overlay').classList.add('da');
   }
+  $('k-pdf').addEventListener('click', async () => {
+    const knopf = $('k-pdf'), tag = knopf.dataset.tag;
+    knopf.disabled = true; knopf.textContent = 'Wird ausgepackt … 🎁';
+    try {
+      const url = URL.createObjectURL(new Blob([await oeffneBytes(`pdf-${tag}.txt`)], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = `Gutschein-${tag}-Dezember.pdf`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) { toast('Das hat nicht geklappt, versuch es nochmal'); }
+    knopf.disabled = false; knopf.textContent = '⬇ Download';
+  });
   const zu = () => $('overlay').classList.remove('da');
   $('k-zu').addEventListener('click', zu);
   $('overlay').addEventListener('click', (ev) => { if (ev.target.id === 'overlay') zu(); });
