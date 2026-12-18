@@ -241,6 +241,7 @@
     <div class="datum" id="k-datum"></div>
     <div class="text" id="k-text"></div>
     <button id="k-pdf" class="k-pdf" type="button" hidden>⬇ Download</button>
+    <button id="k-video" class="k-pdf" type="button" hidden>▶ Video ansehen</button>
     <button id="k-zu" type="button">❤ Schließen</button>
   </div>
 </div>
@@ -366,7 +367,7 @@
 
   function klick(z, tag) {
     if (offen.has(tag)) {
-      if (daten.tage[tag].video) { explosion(z); videoZeigen(tag); return; }
+      if (daten.tage[tag].video && !daten.tage[tag].text) { explosion(z); videoZeigen(tag); return; }
       karte(tag); return;
     }
     if (!darfOeffnen(tag)) {
@@ -378,7 +379,8 @@
     offen.add(tag); merken();
     z.classList.remove('heute');
     z.classList.add('offen');
-    if (daten.tage[tag].video) { videoVorbereiten(tag); explosion(z); setTimeout(() => videoZeigen(tag), 950); return; }
+    if (daten.tage[tag].video && !daten.tage[tag].text) { videoVorbereiten(tag); explosion(z); setTimeout(() => videoZeigen(tag), 950); return; }
+    if (daten.tage[tag].video) videoLaden(tag).catch(() => {});
     setTimeout(() => karte(tag), 950);
   }
 
@@ -396,6 +398,8 @@
     $('k-text').textContent = daten.tage[tag].text;
     $('k-pdf').hidden = !daten.tage[tag].pdf;
     $('k-pdf').dataset.tag = String(tag);
+    $('k-video').hidden = !daten.tage[tag].video;
+    $('k-video').dataset.tag = String(tag);
     $('overlay').classList.add('da');
   }
   $('k-pdf').addEventListener('click', async () => {
@@ -411,6 +415,7 @@
     knopf.disabled = false; knopf.textContent = '⬇ Download';
   });
   const zu = () => $('overlay').classList.remove('da');
+  $('k-video').addEventListener('click', () => { const tag = Number($('k-video').dataset.tag); zu(); videoVorbereiten(tag); videoZeigen(tag); });
   $('k-zu').addEventListener('click', zu);
   $('overlay').addEventListener('click', (ev) => { if (ev.target.id === 'overlay') zu(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') zu(); });
