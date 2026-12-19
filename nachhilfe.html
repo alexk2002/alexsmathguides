@@ -689,6 +689,19 @@
     .kp s { opacity: .55; font-weight: 500; }
     .kp ins { text-decoration: none; color: #facc15; font-weight: 700; }
     .btn-kauf-gross .kp ins { color: inherit; }
+    /* Bewertungen (kommen vom Kursserver, Abschnitt bleibt ohne freigegebene Bewertung unsichtbar) */
+    .bw-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 26px; }
+    .bw-schnitt { font-weight: 800; font-size: 20px; color: var(--primary); }
+    .bw-sterne { color: #f5c518; letter-spacing: 2px; font-size: 20px; white-space: nowrap; }
+    .bw-sterne .leer { color: #d3dbe6; }
+    .bw-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+    .bw-karte { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .bw-karte p { margin: 0; color: #2a3a4f; overflow-wrap: anywhere; white-space: pre-line; }
+    .bw-wer { margin-top: auto; font-size: 14px; color: var(--muted); }
+    .bw-wer b { color: var(--primary); }
+    .bw-mehr { margin-top: 18px; }
+    .bw-mehr[hidden], .bw-karte[hidden] { display: none; }
+    .bw-hinweis { font-size: 13px; color: var(--muted); margin: 18px 0 0; max-width: 70ch; }
 </style>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aea266d35d474858932bd86a1c5865c4"}'></script>
@@ -953,6 +966,45 @@
         </div>
       </div>
     </section>
+
+    <!-- Bewertungen -->
+    <section class="section" id="bewertungen" hidden>
+      <div class="container">
+        <span class="eyebrow">Bewertungen</span>
+        <h2>Das sagen unsere Schüler und Eltern.</h2>
+        <div class="bw-kopf"><span class="bw-sterne" id="bw-sterne"></span><span class="bw-schnitt" id="bw-schnitt"></span></div>
+        <div class="bw-liste" id="bw-liste"></div>
+        <button type="button" class="btn btn-secondary bw-mehr" id="bw-mehr" hidden>Weitere Bewertungen anzeigen</button>
+        <p class="bw-hinweis">Alle Bewertungen stammen von Schülern und Eltern, die bei uns Nachhilfe hatten. Wir prüfen jede Bewertung vor der Veröffentlichung darauf, dass sie von einem echten Kunden kommt, und zeigen auch kritische.</p>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var quelle = 'https://kurs.alexsmathguides.de/bewertungen.json';
+      function sterne(n) { return '\u2605'.repeat(n); }
+      fetch(quelle).then(function (r) { return r.ok ? r.json() : []; }).then(function (liste) {
+        if (!Array.isArray(liste) || !liste.length) return;
+        var summe = liste.reduce(function (s, b) { return s + b.sterne; }, 0), schnitt = summe / liste.length;
+        var kopf = document.getElementById('bw-sterne');
+        kopf.textContent = sterne(Math.round(schnitt));
+        var leer = document.createElement('span'); leer.className = 'leer'; leer.textContent = sterne(5 - Math.round(schnitt)); kopf.appendChild(leer);
+        document.getElementById('bw-schnitt').textContent = schnitt.toFixed(1).replace('.', ',') + ' von 5 aus ' + liste.length + (liste.length === 1 ? ' Bewertung' : ' Bewertungen');
+        var box = document.getElementById('bw-liste'), mehr = document.getElementById('bw-mehr'), ZUERST = 6;
+        liste.forEach(function (b, i) {
+          var k = document.createElement('article'); k.className = 'bw-karte'; if (i >= ZUERST) k.hidden = true;
+          var s = document.createElement('div'); s.className = 'bw-sterne'; s.textContent = sterne(b.sterne);
+          var l = document.createElement('span'); l.className = 'leer'; l.textContent = sterne(5 - b.sterne); s.appendChild(l);
+          var p = document.createElement('p'); p.textContent = b.text;
+          var w = document.createElement('div'); w.className = 'bw-wer';
+          var n = document.createElement('b'); n.textContent = b.vorname; w.appendChild(n);
+          w.appendChild(document.createTextNode(' · ' + [b.rolle, b.fach, b.klasse ? (/^\d/.test(b.klasse) ? 'Klasse ' + b.klasse : b.klasse) : ''].filter(Boolean).join(' · ')));
+          k.appendChild(s); k.appendChild(p); k.appendChild(w); box.appendChild(k);
+        });
+        if (liste.length > ZUERST) { mehr.hidden = false; mehr.onclick = function () { box.querySelectorAll('[hidden]').forEach(function (k) { k.hidden = false; }); mehr.hidden = true; }; }
+        document.getElementById('bewertungen').hidden = false;
+      }).catch(function () {});
+    })();
+    </script>
 
     <!-- Preise -->
     <section class="section" id="preise">
