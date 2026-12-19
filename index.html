@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0b2a4a">
   <title>Abi-Bootcamp Mathe 2027: Live in Kleingruppen | alexsmathguides</title>
-  <meta name="description" content="Abi-Bootcamp Mathe 2027: 6 Wochen vor den Osterferien, jede Woche 90 Minuten live in einer Kleingruppe mit höchstens 20 Leuten, getrennt nach Grundkurs und Leistungskurs. Analysis, Geometrie und Stochastik, Online-Kurs inklusive. Early Bird 129 € einmalig statt später 149 €, kein Abo." />
+  <meta name="description" content="Abi-Bootcamp Mathe 2027: 6 Wochen vor den Osterferien, jede Woche 90 Minuten live in einer Kleingruppe mit höchstens 20 Leuten, getrennt nach Grundkurs und Leistungskurs. Analysis, Geometrie und Stochastik. Early Bird 129 € einmalig statt später 149 €, kein Abo." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -60,8 +60,6 @@
 
 
 
-
-
     /* Band: was enthalten ist */
     .enthalten-band { padding: 46px 0; border-bottom: 1px solid var(--line); }
     .enthalten {
@@ -82,7 +80,6 @@
       .enthalten { grid-template-columns: 1fr; gap: 24px; }
       .enthalten-band { padding: 36px 0; }
     }
-
 
     /* ── Hero, breit mit auslaufendem Bild ── */
     .hero { overflow: hidden; }
@@ -294,7 +291,6 @@
     }
     .ueber-zahl .was { font-size: 14px; color: var(--muted); margin-top: 2px; }
     .signatur { font-size: 15px; color: var(--muted); font-style: italic; }
-
 
     @media (max-width: 920px) {
       .ueber { grid-template-columns: 1fr; gap: 28px; }
@@ -893,9 +889,6 @@
     .lp-woche h3 { margin: 0 0 6px; font-size: 17.5px; }
     .lp-woche p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
     .lp-zwischen { margin: 24px 0 18px; font-weight: 700; }
-
-    .lp-onlinekurs { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
-    .lp-onlinekurs .lp-haken { margin-top: 4px; }
     .lp-screen { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 24px 60px rgba(11,42,74,.12); }
     .lp-screen img { width: 100%; height: auto; display: block; border-radius: 12px; }
 
@@ -909,6 +902,32 @@
     .lp-preis-punkte { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; max-width: 920px; }
     .lp-preis-punkte li { background: var(--surface); border-radius: 14px; padding: 14px 18px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
     .lp-preis-punkte b { color: var(--text); }
+    .lp-reichweite { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+    .lp-wert { max-width: 920px; margin: 0 0 26px; }
+    .lp-wert-liste { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--white); overflow: hidden; }
+    .lp-wert-liste li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 22px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+    .lp-wert-liste li:first-child { border-top: 0; }
+    .lp-wert-liste li b { white-space: nowrap; color: var(--text); }
+    .lp-wert-liste li span { color: var(--muted); }
+    .lp-wert-liste .lp-wert-summe { background: var(--primary); }
+    .lp-wert-liste .lp-wert-summe span, .lp-wert-liste .lp-wert-summe b { color: #fff; font-size: 17px; }
+    .lp-wert-vergleich { margin: 12px 4px 0; color: var(--muted); font-size: 14.5px; }
+    .lp-eltern { max-width: 920px; margin: 26px 0 0; border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 14px; padding: 18px 22px; background: var(--white); }
+    .lp-eltern h3 { margin: 0 0 6px; font-size: 17px; }
+    .lp-eltern p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+    @media (max-width: 560px) {
+      .lp-wert-liste li { flex-direction: column; gap: 2px; padding: 13px 16px; }
+    }
+    /* Preis und FAQ mittig */
+    #preis .container, #fragen .container { text-align: center; }
+    #preis .lp-wert, #preis .lp-preis-vergleich, #preis .lp-preis-punkte, #preis .lp-eltern { margin-left: auto; margin-right: auto; }
+    #preis .lp-wert-liste { text-align: left; }
+    #preis .lp-eltern { border-left: 1px solid var(--line); border-top: 4px solid var(--primary); }
+    #fragen .faq { max-width: 860px; margin-left: auto; margin-right: auto; text-align: left; }
+    /* Abschnittsköpfe mittig, Inhalte (Karten, Listen, Formular) bleiben linksbündig */
+    .section > .container > .eyebrow { display: table; margin-left: auto; margin-right: auto; }
+    .section > .container > h2, .section > .container > .lp-intro, .section > .container > .lp-zwischen { text-align: center; margin-left: auto; margin-right: auto; }
+    .section > .container > .lp-cta { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
 
     .lp-freund { display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center; background: var(--gelb-hell); border: 1px solid #f5e27a; border-radius: 28px; padding: 34px 40px; }
     .lp-freund-bild { display: flex; align-items: center; gap: 10px; }
@@ -945,7 +964,7 @@
     }
     @media (max-width: 860px) {
       .lp-hero { padding: 32px 0 44px; }
-      .lp-hero-grid, .lp-kurse, .lp-onlinekurs, .lp-preis-vergleich { grid-template-columns: 1fr; gap: 28px; }
+      .lp-hero-grid, .lp-kurse, .lp-preis-vergleich { grid-template-columns: 1fr; gap: 28px; }
       .lp-freund { grid-template-columns: 1fr; text-align: center; padding: 28px 22px; gap: 18px; }
       .lp-freund-bild { justify-content: center; }
       .lp-freund-text p { margin: 0 auto; }
@@ -1031,37 +1050,37 @@
     <section class="lp-hero">
       <div class="container lp-hero-grid">
         <div class="lp-hero-text">
-          <span class="eyebrow">Mathe-Abi 2027 · Live über Zoom</span>
-          <h1>Live Abitur Bootcamp <span class="lp-markiert">2027</span></h1>
-          <p class="lp-unter">Mit festem Plan und fester Lerngruppe sicher ins Mathe-Abi.</p>
-          <p class="lp-lead">Statt allein und ohne Plan zu lernen, gehst du in 6 Wochen live mit einer Lehrkraft und deiner Gruppe alle großen Abithemen durch: Analysis, Geometrie und Stochastik. Getrennt nach Grundkurs und Leistungskurs, fertig vor den Osterferien.</p>
+          <span class="eyebrow">Live Abitur Bootcamp 2027 · Live über Zoom</span>
+          <h1>Mathe-Abi 2027: <span class="lp-markiert">Mit Plan</span> statt Panik.</h1>
+          <p class="lp-unter">6 Wochen live mit Lehrkraft und fester Gruppe. Alle großen Abithemen, fertig vor den Osterferien.</p>
+          <p class="lp-lead">Viele lernen fürs Abi viel, aber ohne roten Faden. Im Bootcamp gehst du jede Woche ein großes Thema durch, Analysis, Geometrie und Stochastik, rechnest echte Abituraufgaben und stellst deine Fragen direkt. Getrennt nach Grundkurs und Leistungskurs.</p>
           <ul class="lp-fakten">
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>Live-Unterricht über Zoom</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>6 × 90 Minuten, 17 Uhr</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/></svg></span>GK dienstags, LK mittwochs</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8M20.5 19c0-2.4-1.4-4.2-3.4-4.8"/></svg></span>Max. 20 pro Gruppe</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>9. Februar bis 17. März 2027</li>
-            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>Online-Kurs inklusive</li>
+            <li><span class="lp-sym"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>Echte Abituraufgaben</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg></span>Jede Session aufgezeichnet</li>
             <li><span class="lp-sym"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg></span>Einmal zahlen, kein Abo</li>
           </ul>
           <a class="btn btn-primary lp-cta" href="#kurse">Jetzt Platz im Bootcamp sichern &rarr;</a>
-          <p class="lp-vertrauen">Einmalige Zahlung · Kein Abo · Sofort Zugang zum Online-Kurs</p>
+          <p class="lp-vertrauen">Einmalige Zahlung · Kein Abo · Max. 20 pro Gruppe</p>
+          <p class="lp-reichweite">Von alexsmathguides: über 10.000 Follower und mehr als 2,5 Mio. Aufrufe mit Mathe-Erklärvideos auf TikTok.</p>
         </div>
 
         <aside class="lp-paket" aria-label="Das ist im Preis enthalten">
           <div class="lp-paket-kopf">
             <span class="lp-eb">Early Bird</span>
-            <h2>Das bekommst du für 129&nbsp;&euro;</h2>
+            <h2>Alles drin für 129&nbsp;&euro;</h2>
           </div>
           <ul class="lp-haken">
-            <li><b>6 Live-Einheiten à 90 Minuten</b>, eine pro Woche zum festen Termin um 17 Uhr</li>
+            <li><b>9 Stunden Live-Unterricht:</b> 6 Einheiten à 90 Minuten, eine pro Woche um 17 Uhr</li>
             <li><b>Alle großen Abithemen:</b> Analysis, Geometrie und Stochastik</li>
             <li><b>Jede Session wird aufgezeichnet</b>, du kannst sie hinterher jederzeit ansehen</li>
             <li><b>Feste Gruppe auf deinem Niveau:</b> Grundkurs oder Leistungskurs, höchstens 20 Schüler</li>
             <li><b>Typische Abituraufgaben</b>, Schritt für Schritt gemeinsam gelöst</li>
             <li><b>Deine Fragen</b> direkt in der Einheit geklärt</li>
-            <li><b>Vollständiger Online-Kurs</b> mit 69 Lektionen und 5 Probeklausuren, jederzeit nutzbar</li>
           </ul>
           <div class="lp-paket-preis">
             <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
@@ -1077,111 +1096,17 @@
       <div class="container">
         <span class="eyebrow">Warum das Bootcamp</span>
         <h2>Mehr als 90 Minuten Zoom pro Woche.</h2>
-        <p class="lp-intro">Viele Schüler lernen viel, aber ohne roten Faden. Im Bootcamp bekommst du, was beim Lernen allein oft fehlt.</p>
+        <p class="lp-intro">Du weißt, dass das Abi kommt. Du hast die Bücher, die Videos, die alten Klausuren. Was meistens fehlt, ist jemand, der sagt, was als Nächstes dran ist, und der es so erklärt, dass es klick macht.</p>
         <div class="lp-nutzen-grid">
-          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><h3>Ein klarer Plan</h3><p>Jede Woche ist ein Abithema dran. Du weißt immer, woran du gerade arbeitest und was als Nächstes kommt.</p></div>
-          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Regelmäßige Unterstützung</h3><p>Der feste Termin hält dich am Ball, auch in Wochen, in denen die Motivation mal fehlt.</p></div>
-          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Verständliche Erklärungen</h3><p>Lösungswege werden Schritt für Schritt erklärt, bis du sie selbst anwenden kannst.</p></div>
-          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8M20.5 19c0-2.4-1.4-4.2-3.4-4.8"/></svg></span><h3>Eine feste Lerngruppe</h3><p>Du lernst mit Schülern auf deinem Niveau, die dasselbe Ziel haben wie du.</p></div>
+          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 16l2 2 4-4"/></svg></span><h3>Du weißt jede Woche, was dran ist</h3><p>Kein Grübeln mehr, womit du anfangen sollst. Jede Woche steht ein großes Abithema auf dem Plan, und nach 6 Wochen hast du alles einmal gründlich durchgearbeitet.</p></div>
+          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Du bleibst dran, auch ohne Motivation</h3><p>Allein verschiebt man das Lernen gern auf morgen. Der feste Termin sorgt dafür, dass du jede Woche wirklich weiterkommst, auch wenn du gerade keine Lust hast.</p></div>
+          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><h3>Du verstehst, statt auswendig zu lernen</h3><p>Jeder Lösungsweg wird so erklärt, dass du weißt, warum er funktioniert. Ist etwas unklar, fragst du sofort nach, statt ewig im Internet zu suchen.</p></div>
+          <div class="lp-nutzen-karte"><span class="lp-sym gross"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.6a3 3 0 0 1 0 5.8M20.5 19c0-2.4-1.4-4.2-3.4-4.8"/></svg></span><h3>Du bist damit nicht allein</h3><p>In deiner Gruppe sitzen Schüler auf deinem Niveau mit demselben Ziel. Oft hilft schon zu merken, dass andere genau dieselben Fragen haben wie du.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- GK oder LK -->
-    <section class="section" id="kurse" style="background: var(--surface);">
-      <div class="container">
-        <span class="eyebrow">Deine Gruppe</span>
-        <h2>Welche Gruppe passt zu dir?</h2>
-        <p class="lp-intro">Wähle die Gruppe, in der du Mathe im Abi schreibst. Beide laufen 6 Wochen und kosten im Early Bird einmalig 129&nbsp;&euro; statt 149&nbsp;&euro;.</p>
-
-        <div class="lp-kurse">
-          <article class="lp-kurs">
-            <span class="lp-kurs-marke">Grundkurs</span>
-            <h3>Sicher durch das Mathe-Abi im Grundkurs.</h3>
-            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Dienstags, 17:00 bis 18:30 Uhr</p>
-            <p class="lp-daten">9.2., 16.2., 23.2., 2.3., 9.3. und 16.3.2027</p>
-            <p class="lp-passt"><b>Passt zu dir, wenn</b> du den Stoff endlich verstehen, Lücken schließen und typische Abituraufgaben selbstständig lösen willst.</p>
-            <ul class="lp-haken">
-              <li>Analysis, Analytische Geometrie und Stochastik auf GK-Niveau</li>
-              <li>Typische Abituraufgaben gemeinsam Schritt für Schritt lösen</li>
-              <li>Fragen stellen und verständliche Antworten bekommen</li>
-              <li>Austausch und Unterstützung in der Gruppe</li>
-              <li>Aufzeichnung jeder Session zum Nachschauen</li>
-              <li>Vollständiger Online-Kurs inklusive</li>
-            </ul>
-            <div class="lp-kurs-fuss">
-              <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
-              <p class="bc-plaetze" data-plaetze="gk"></p>
-              <a class="btn btn-primary" href="#anmelden" data-kurs="gk">Platz im Grundkurs sichern &rarr;</a>
-            </div>
-          </article>
-
-          <article class="lp-kurs lp-kurs--lk">
-            <span class="lp-kurs-marke">Leistungskurs</span>
-            <h3>Fit für die anspruchsvollen Abituraufgaben.</h3>
-            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Mittwochs, 17:00 bis 18:30 Uhr</p>
-            <p class="lp-daten">10.2., 17.2., 24.2., 3.3., 10.3. und 17.3.2027</p>
-            <p class="lp-passt"><b>Passt zu dir, wenn</b> du komplexe Aufgaben und Lösungswege sicher beherrschen und auch bei schwierigen Aufgaben den Überblick behalten willst.</p>
-            <ul class="lp-haken">
-              <li>Analysis, Analytische Geometrie und Stochastik auf LK-Niveau</li>
-              <li>Komplexe Aufgaben und Lösungswege sicher beherrschen</li>
-              <li>Auch bei schwierigen Aufgaben den Überblick behalten</li>
-              <li>Fragen stellen und verständliche Antworten bekommen</li>
-              <li>Austausch und Unterstützung in der Gruppe</li>
-              <li>Aufzeichnung jeder Session zum Nachschauen</li>
-              <li>Vollständiger Online-Kurs inklusive</li>
-            </ul>
-            <div class="lp-kurs-fuss">
-              <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
-              <p class="bc-plaetze" data-plaetze="lk"></p>
-              <a class="btn btn-gelb" href="#anmelden" data-kurs="lk">Platz im Leistungskurs sichern &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Eine Woche im Bootcamp -->
-    <section class="section">
-      <div class="container">
-        <span class="eyebrow">So läuft es ab</span>
-        <h2>Eine Woche im Bootcamp.</h2>
-        <p class="lp-intro">6 Wochen, 6 Live-Einheiten à 90 Minuten, eine pro Woche. In dieser Zeit nehmt ihr euch Analysis, Geometrie und Stochastik vor. Jede Einheit folgt demselben Ablauf.</p>
-        <ol class="lp-woche">
-          <li><span class="nr">1</span><div><h3>Abithema wiederholen</h3><p>Ihr startet gemeinsam mit dem Thema der Woche und frischt auf, was du dafür brauchst.</p></div></li>
-          <li><span class="nr">2</span><div><h3>Zusammenhänge verstehen</h3><p>Die wichtigen Lösungswege werden so erklärt, dass du sie nachvollziehen kannst.</p></div></li>
-          <li><span class="nr">3</span><div><h3>Abituraufgaben lösen</h3><p>Ihr bearbeitet typische Aufgaben im Prüfungsformat gemeinsam, Schritt für Schritt.</p></div></li>
-          <li><span class="nr">4</span><div><h3>Fragen klären</h3><p>Zum Schluss ist Zeit für deine Fragen und das, was dir noch unklar ist.</p></div></li>
-        </ol>
-        <p class="lp-zwischen">Zwischen den Einheiten wiederholst du mit dem Online-Kurs, wann es dir passt.</p>
-        <a class="btn btn-primary lp-cta" href="#kurse">Jetzt Platz sichern &rarr;</a>
-      </div>
-    </section>
-
-    <!-- Online-Kurs inklusive -->
-    <section class="section" style="background: var(--surface);">
-      <div class="container lp-onlinekurs">
-        <div>
-          <span class="eyebrow">Inklusive</span>
-          <h2>Der komplette Online-Kurs ist dabei.</h2>
-          <p class="lp-intro">Du lernst nicht nur einmal pro Woche live. Ab dem Tag deiner Anmeldung hast du zusätzlich jederzeit Zugriff auf den vollständigen Abiturkurs, auch schon vor dem Start im Februar.</p>
-          <ul class="lp-haken">
-            <li>10 Welten mit 69 Lektionen, vom Ableiten bis zur Stochastik</li>
-            <li>Erklärvideos, Quizzes und Mini-Games zu jedem Thema</li>
-            <li>5 Probeklausuren im Abi-Format</li>
-            <li>Auch als App auf dem Handy, offline nutzbar</li>
-          </ul>
-          <p class="lp-klein">Einzeln kostet der Kurs 79&nbsp;&euro;. Im Bootcamp ist er im Preis enthalten.</p>
-        </div>
-        <div class="lp-screen">
-          <picture>
-            <source srcset="img/bootcamp/kurs-karte.webp" type="image/webp">
-            <img src="img/bootcamp/kurs-karte.png" width="1400" height="531" alt="Kursübersicht des Online-Kurses mit 10 Welten von Grundlagen bis Verteilung" loading="lazy">
-          </picture>
-        </div>
-      </div>
-    </section>
-
+    <!-- Dein Tutor -->
     <section class="section" id="lehrer" style="background: var(--white);">
       <div class="container lehrer">
         <div class="lehrer-bild">
@@ -1206,11 +1131,90 @@
       </div>
     </section>
 
+    <!-- GK oder LK -->
+    <section class="section" id="kurse" style="background: var(--surface);">
+      <div class="container">
+        <span class="eyebrow">Deine Gruppe</span>
+        <h2>Welche Gruppe passt zu dir?</h2>
+        <p class="lp-intro">Wähle die Gruppe, in der du Mathe im Abi schreibst. Beide laufen 6 Wochen und kosten im Early Bird einmalig 129&nbsp;&euro; statt 149&nbsp;&euro;.</p>
+
+        <div class="lp-kurse">
+          <article class="lp-kurs">
+            <span class="lp-kurs-marke">Grundkurs</span>
+            <h3>Die Standardaufgaben sicher lösen.</h3>
+            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Dienstags, 17:00 bis 18:30 Uhr</p>
+            <p class="lp-daten">9.2., 16.2., 23.2., 2.3., 9.3. und 16.3.2027</p>
+            <p class="lp-passt"><b>Passt zu dir, wenn</b> du Mathe im Grundkurs schreibst, Lücken aus den letzten Jahren hast und die Aufgabentypen, die im Abi immer wieder kommen, endlich sicher lösen willst.</p>
+            <ul class="lp-haken">
+              <li>Analysis, Analytische Geometrie und Stochastik auf GK-Niveau</li>
+              <li>Grundlagen dort auffrischen, wo es hakt</li>
+              <li>Die typischen Aufgaben im GK-Abi Schritt für Schritt</li>
+              <li>Viel Raum für Zwischenfragen</li>
+              <li>Jede Einheit wird aufgezeichnet</li>
+            </ul>
+            <div class="lp-kurs-fuss">
+              <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
+              <p class="bc-plaetze" data-plaetze="gk"></p>
+              <a class="btn btn-primary" href="#anmelden" data-kurs="gk">Platz im Grundkurs sichern &rarr;</a>
+            </div>
+          </article>
+
+          <article class="lp-kurs lp-kurs--lk">
+            <span class="lp-kurs-marke">Leistungskurs</span>
+            <h3>Auch die schweren Aufgaben im Griff.</h3>
+            <p class="lp-termin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Mittwochs, 17:00 bis 18:30 Uhr</p>
+            <p class="lp-daten">10.2., 17.2., 24.2., 3.3., 10.3. und 17.3.2027</p>
+            <p class="lp-passt"><b>Passt zu dir, wenn</b> du Mathe im Leistungskurs schreibst und bei langen, mehrteiligen Aufgaben mit Parametern und Anwendungsbezug nicht den Faden verlieren willst.</p>
+            <ul class="lp-haken">
+              <li>Analysis, Analytische Geometrie und Stochastik auf LK-Niveau</li>
+              <li>Funktionenscharen, Parameter und anspruchsvolle Modellierung</li>
+              <li>Strategien für lange Aufgaben mit vielen Teilschritten</li>
+              <li>Typische Fehlerquellen erkennen, bevor sie Punkte kosten</li>
+              <li>Jede Einheit wird aufgezeichnet</li>
+            </ul>
+            <div class="lp-kurs-fuss">
+              <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
+              <p class="bc-plaetze" data-plaetze="lk"></p>
+              <a class="btn btn-gelb" href="#anmelden" data-kurs="lk">Platz im Leistungskurs sichern &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eine Woche im Bootcamp -->
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">So läuft es ab</span>
+        <h2>Eine Woche im Bootcamp.</h2>
+        <p class="lp-intro">Nur zuhören bringt im Abi wenig, nur Aufgaben rechnen auch nicht. Deshalb folgt jede der 6 Einheiten demselben Ablauf: erst auffrischen, dann verstehen, dann selbst rechnen, dann offene Fragen klären.</p>
+        <ol class="lp-woche">
+          <li><span class="nr">1</span><div><h3>Auffrischen</h3><p>Ihr wiederholt, was du für das Thema der Woche brauchst. So kommst du auch mit, wenn das Thema im Unterricht schon länger her ist.</p></div></li>
+          <li><span class="nr">2</span><div><h3>Verstehen</h3><p>Die wichtigen Lösungswege werden Schritt für Schritt erklärt, mit dem Warum und nicht nur dem Wie.</p></div></li>
+          <li><span class="nr">3</span><div><h3>Selbst rechnen</h3><p>Ihr löst typische Abituraufgaben im Prüfungsformat. Dabei merkst du, was schon sitzt und wo es noch hakt.</p></div></li>
+          <li><span class="nr">4</span><div><h3>Fragen klären</h3><p>Zum Schluss ist Zeit für alles, was noch unklar ist. Genau die Fragen, auf die man allein oft keine Antwort findet.</p></div></li>
+        </ol>
+        <p class="lp-zwischen">Und wenn du einmal fehlst, schaust du dir die Aufzeichnung an.</p>
+        <a class="btn btn-primary lp-cta" href="#kurse">Jetzt Platz sichern &rarr;</a>
+      </div>
+    </section>
+
+
+
     <!-- Preisvorteil -->
     <section class="section" id="preis">
       <div class="container">
-        <span class="eyebrow">Early Bird</span>
-        <h2>Wer früh dabei ist, zahlt weniger.</h2>
+        <span class="eyebrow">Preis</span>
+        <h2>Einmal 129&nbsp;&euro;. Alles drin. Kein Abo.</h2>
+        <div class="lp-wert">
+          <ul class="lp-wert-liste">
+            <li><span>9 Stunden Live-Unterricht mit Lehrkraft</span><b>6 × 90 Min.</b></li>
+            <li><span>Aufzeichnung jeder Einheit</span><b>inklusive</b></li>
+            <li><span>Feste Gruppe auf GK- oder LK-Niveau, höchstens 20 Schüler</span><b>inklusive</b></li>
+            <li class="lp-wert-summe"><span>Du zahlst im Early Bird</span><b>129&nbsp;&euro; einmalig</b></li>
+          </ul>
+          <p class="lp-wert-vergleich">Zum Vergleich: 9 Stunden 1:1 Nachhilfe kosten bei uns ab 270&nbsp;&euro;.</p>
+        </div>
         <div class="lp-preis-vergleich">
           <div class="lp-pv lp-pv--jetzt">
             <span class="lp-eb">Jetzt anmelden</span>
@@ -1226,23 +1230,10 @@
         <ul class="lp-preis-punkte">
           <li><b>20&nbsp;&euro; gespart</b>, wenn du dich jetzt anmeldest.</li>
           <li><b>Kein Abo:</b> einmal zahlen, keine Kündigung nötig, keine Folgekosten.</li>
-          <li><b>Für Eltern:</b> 9 Stunden Live-Unterricht plus Online-Kurs für einmalig 129&nbsp;&euro;. Der Online-Kurs allein kostet schon 79&nbsp;&euro;.</li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Freunde -->
-    <section class="section" style="padding-top:0;">
-      <div class="container">
-        <div class="lp-freund">
-          <div class="lp-freund-bild" aria-hidden="true">
-            <span class="kreis">Du</span><span class="plus">+</span><span class="kreis">Freund</span>
-          </div>
-          <div class="lp-freund-text">
-            <h2>Zusammen lernen. Gemeinsam sparen.</h2>
-            <p>Meldet ihr euch beide an, bekommt <strong>jeder von euch 10&nbsp;&euro;</strong> vom Kurspreis zurück. Gib dafür bei der Anmeldung einfach die E-Mail-Adresse deines Freundes an. Es reicht, wenn einer den anderen angibt.</p>
-          </div>
-          <div class="lp-freund-betrag">−10&nbsp;&euro;<small>für jeden</small></div>
+        <div class="lp-eltern">
+          <h3>Für Eltern</h3>
+          <p>Sie wissen vorher genau, was es kostet: einmalig 129&nbsp;&euro;, ohne Abo und ohne Kündigung. Dafür bekommt Ihr Kind 9 Stunden Live-Unterricht in einer kleinen Gruppe auf seinem Kursniveau und die Aufzeichnung jeder Einheit. Die Rechnung kommt automatisch per E-Mail. Bezahlen können Sie per Karte, SEPA-Lastschrift, Klarna, Apple Pay oder Amazon Pay.</p>
         </div>
       </div>
     </section>
@@ -1257,6 +1248,8 @@
           <div class="buchen-box">
           <form id="buchen-form" method="post" action="https://kurs.alexsmathguides.de/bootcamp/buchen">
             <p id="buchen-fehler" class="buchen-fehler" role="alert" hidden></p>
+            <input type="hidden" name="quelle" id="b-quelle" value="">
+            <input type="hidden" name="seite" value="start">
 
             <fieldset class="paket-wahl">
               <legend>Welcher Kurs?</legend>
@@ -1291,11 +1284,6 @@
                 <label for="b-telefon">Telefon (für kurzfristige Infos)</label>
                 <input type="tel" id="b-telefon" name="telefon" maxlength="40" autocomplete="tel">
               </div>
-              <div class="cf-group">
-                <label for="b-freund">E-Mail deines Freundes (optional)</label>
-                <input type="email" id="b-freund" name="freund_email" maxlength="120" autocomplete="off">
-                <span class="hilfe">Meldet er sich auch an, bekommt ihr beide 10&nbsp;&euro; zurück.</span>
-              </div>
             </div>
 
             <label class="zustimmung">
@@ -1314,7 +1302,6 @@
             <h3>Was nach der Anmeldung passiert</h3>
             <ol>
               <li>Du bekommst sofort eine Bestätigung per E-Mail.</li>
-              <li>Darin steht dein Zugang zum Online-Kurs, mit dem du direkt loslegen kannst.</li>
               <li>Rechtzeitig vor dem Start im Februar bekommst du den Zoom-Link für deine Gruppe.</li>
             </ol>
             <p>Bei Minderjährigen meldet bitte ein Elternteil an. Fragen vorher? <a href="https://wa.me/4915233954481" target="_blank" rel="noopener">Schreib mir per WhatsApp.</a></p>
@@ -1331,7 +1318,7 @@
         <div class="faq">
           <details>
             <summary>Wann startet das Bootcamp?</summary>
-            <p>Der Grundkurs startet am Dienstag, 9. Februar 2027, der Leistungskurs am Mittwoch, 10. Februar 2027. Nach 6 Wochen, am 16. bzw. 17. März, seid ihr fertig, also vor den Osterferien. Den Online-Kurs kannst du schon ab dem Tag deiner Anmeldung nutzen.</p>
+            <p>Der Grundkurs startet am Dienstag, 9. Februar 2027, der Leistungskurs am Mittwoch, 10. Februar 2027. Nach 6 Wochen, am 16. bzw. 17. März, seid ihr fertig, also vor den Osterferien.</p>
           </details>
           <details>
             <summary>Wie oft findet der Live-Unterricht statt?</summary>
@@ -1358,8 +1345,8 @@
             <p>Kein Problem, zum Beispiel wenn bei dir gerade Ferien sind. Jede Session wird aufgezeichnet, und du kannst sie dir hinterher jederzeit ansehen. Deine Fragen dazu stellst du einfach in der nächsten Einheit.</p>
           </details>
           <details>
-            <summary>Ist der Online-Kurs wirklich inklusive?</summary>
-            <p>Ja. Der vollständige Kurs mit 69 Lektionen, Erklärvideos, Quizzes und 5 Probeklausuren ist im Preis enthalten. Du bekommst den Zugang direkt nach der Anmeldung.</p>
+            <summary>Passt das Bootcamp zu meinem Bundesland?</summary>
+            <p>Das Bootcamp endet Mitte März und passt damit zu allen Bundesländern, in denen das Mathe-Abi im Frühjahr geschrieben wird. In Rheinland-Pfalz liegt die Prüfung schon im Januar, dort käme das Bootcamp zu spät. Bei Fragen zu deinem Prüfungstermin schreib mir einfach per WhatsApp.</p>
           </details>
           <details>
             <summary>Was bedeutet der Early-Bird-Preis?</summary>
@@ -1375,11 +1362,7 @@
           </details>
           <details>
             <summary>Was passiert nach meiner Anmeldung?</summary>
-            <p>Du bekommst eine Bestätigung per E-Mail mit deinem Zugang zum Online-Kurs. Rechtzeitig vor dem Start folgt der Zoom-Link für deine Gruppe.</p>
-          </details>
-          <details>
-            <summary>Wie funktioniert der Freundes-Rabatt?</summary>
-            <p>Gib bei der Anmeldung die E-Mail-Adresse deines Freundes an. Sobald ihr beide angemeldet seid, bekommt jeder von euch automatisch 10&nbsp;&euro; vom Kurspreis zurück.</p>
+            <p>Du bekommst sofort eine Bestätigung per E-Mail mit allen Terminen. Rechtzeitig vor dem Start folgt der Zoom-Link für deine Gruppe.</p>
           </details>
           <details>
             <summary>Was passiert, wenn eine Gruppe voll ist?</summary>
@@ -1427,10 +1410,10 @@
       <div class="container">
         <div class="lp-abschluss">
           <h2>Dein Mathe-Abi 2027 beginnt jetzt.</h2>
-          <p>Sichere dir deinen Platz, wiederhole schon heute mit dem Online-Kurs und geh ab Februar in 6 Wochen mit deiner Gruppe alle großen Abithemen durch.</p>
+          <p>Sichere dir deinen Platz und geh ab Februar in 6 Wochen mit deiner Gruppe alle großen Abithemen durch.</p>
           <div class="eb-preis"><s>149&nbsp;&euro;</s><span class="neu">129&nbsp;&euro;</span><span class="je">einmalig</span></div>
           <a class="btn btn-gelb lp-cta" href="#kurse">Jetzt Platz im Bootcamp sichern &rarr;</a>
-          <p class="lp-vertrauen">Max. 20 pro Gruppe · Kein Abo · Online-Kurs inklusive</p>
+          <p class="lp-vertrauen">Max. 20 pro Gruppe · Kein Abo · Jede Einheit aufgezeichnet</p>
         </div>
       </div>
     </section>
@@ -1474,6 +1457,16 @@
       var summe = document.getElementById('buchen-summe');
       var fehler = document.getElementById('buchen-fehler');
       form.action = SERVER + '/bootcamp/buchen';
+
+      // Herkunft fuer die Auswertung der Werbung: ?quelle=meta-eltern (oder utm_*),
+      // sonst fbclid/ttclid. Wird nur in dieses Formular geschrieben, nichts gespeichert.
+      (function () {
+        var p = new URLSearchParams(location.search);
+        var q = p.get('quelle') || [p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content')].filter(Boolean).join('-');
+        if (!q && p.get('fbclid')) q = 'meta';
+        if (!q && p.get('ttclid')) q = 'tiktok';
+        document.getElementById('b-quelle').value = String(q || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
+      })();
 
       function kurs() {
         var r = form.querySelector('input[name="kurs"]:checked');
