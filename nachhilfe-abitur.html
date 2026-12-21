@@ -722,7 +722,7 @@
     .bw-band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
     .bw-spur { display: flex; align-items: flex-start; width: max-content; animation: bw-lauf var(--dauer, 40s) linear infinite; }
     .bw-band:hover .bw-spur, .bw-band:focus-within .bw-spur { animation-play-state: paused; }
-    @keyframes bw-lauf { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    @keyframes bw-lauf { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .bw-eintrag { flex: 0 0 auto; box-sizing: border-box; padding: 0 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
     .bw-eintrag .bw-sterne { font-size: 18px; }
     .bw-eintrag p { margin: 0; color: #2a3a4f; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
