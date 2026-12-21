@@ -1019,7 +1019,7 @@
         var kopf = document.getElementById('bw-sterne');
         kopf.textContent = sterne(Math.round(schnitt));
         var leer = document.createElement('span'); leer.className = 'leer'; leer.textContent = sterne(5 - Math.round(schnitt)); kopf.appendChild(leer);
-        document.getElementById('bw-schnitt').textContent = schnitt.toFixed(1).replace('.', ',') + ' von 5 aus ' + liste.length + (liste.length === 1 ? ' Bewertung' : ' Bewertungen');
+        document.getElementById('bw-schnitt').textContent = schnitt.toFixed(1).replace('.', ',') + ' von 5';
         var band = document.getElementById('bw-band'), spur = document.getElementById('bw-spur');
         function eintrag(b) {
           var k = document.createElement('article'); k.className = 'bw-eintrag';
