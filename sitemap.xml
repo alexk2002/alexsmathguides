@@ -16,6 +16,21 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://alexsmathguides.de/nachhilfe-unterstufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alexsmathguides.de/nachhilfe-oberstufe.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alexsmathguides.de/nachhilfe-abitur.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://alexsmathguides.de/skripte.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

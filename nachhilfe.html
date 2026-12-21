@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0b2a4a">
   <title>Online-Nachhilfe im Monatsabo: Mathe, Englisch, Physik, Informatik | alexsmathguides</title>
-  <meta name="description" content="Bessere Noten mit der richtigen Unterstützung: Online-Nachhilfe in Mathe, Englisch, Physik und Informatik mit fester Lehrkraft: 4 oder 8 Stunden im Monat, ab 30 € pro Stunde, monatlich kündbar. Probestunde 19 €. Klasse 5 bis Abitur, direkt online buchbar." />
+  <meta name="description" content="Bessere Noten mit der richtigen Unterstützung: Online-Nachhilfe in Mathe, Englisch, Physik und Informatik mit fester Lehrkraft: 4 oder 8 Stunden im Monat, ab 28 € pro Stunde, monatlich kündbar. Probestunde 19 €. Klasse 5 bis Abitur, direkt online buchbar." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -645,6 +645,23 @@
       .probe-band { padding: 20px; }
     }
 
+    /* ── Stufen (Dezember 2026): Uebersicht verlinkt auf eine Seite je Stufe ── */
+    .stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 20px; }
+    .stufe {
+      display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text);
+      background: var(--white); border: 1.5px solid var(--line); border-radius: 20px; padding: 30px 28px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .stufe:hover, .stufe:focus-visible { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(11,42,74,.10); }
+    .stufe-gross { font-size: 30px; font-weight: 800; color: var(--primary); letter-spacing: -.02em; line-height: 1.1; }
+    .stufe-klein { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .stufe-preis { margin-top: 18px; font-size: 15.5px; }
+    .stufe-pfeil { margin-top: 14px; font-weight: 700; color: var(--primary); }
+    .paket-wahl[hidden] { display: none; }
+    .stufe-zurueck { margin: 26px 0 0; color: var(--muted); font-size: 15px; }
+    .stufe-zurueck a { color: var(--primary); font-weight: 600; }
+    @media (max-width: 920px) { .stufen { grid-template-columns: 1fr; } .stufe { padding: 22px 22px; } }
+
     /* ── Umbau 24.11.2026 ── */
     .hero-lead { font-size: 18px; color: var(--muted); line-height: 1.6; margin: 0 0 14px; max-width: 54ch; }
     .hero-faecher { font-weight: 700; margin: 0 0 18px; }
@@ -785,7 +802,7 @@
             <div class="hero-vorteil"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M15.5 13.5h2"/></svg><b>Flexibel</b><span>Monatlich kündbar</span></div>
           </div>
 
-          <p class="hero-preis">Ab 30&nbsp;&euro; pro Stunde</p>
+          <p class="hero-preis">Ab 28&nbsp;&euro; pro Stunde</p>
           <p class="hero-fakten">60 Minuten Einzelunterricht &middot; Online über Zoom &middot; Klasse 5 bis Abitur</p>
 
           <div class="hero-probe">
@@ -1010,59 +1027,31 @@
     <section class="section" id="preise">
       <div class="container">
         <span class="eyebrow">Preise</span>
-        <h2>Der passende Tarif für jeden Lernbedarf.</h2>
-        <p style="max-width:62ch; color:var(--muted); margin:0 0 22px;">Alle Preise für 60 Minuten Einzelunterricht, alle Tarife monatlich kündbar. Abiturvorbereitung kostet zusätzlich 5&nbsp;&euro; pro Stunde.</p>
+        <!--STUFENWAHL-->
+        <h2>Für welche Klasse suchst du Nachhilfe?</h2>
+        <p style="max-width:62ch; color:var(--muted); margin:0 0 22px;">Alle Preise für 60 Minuten Einzelunterricht, alle Tarife monatlich kündbar. Wähle die Klassenstufe, dann siehst du die passenden Tarife.</p>
 
-        <label class="abi-schalter">
-          <input type="checkbox" id="abi-schalter">
-          <span class="abi-schalter-knopf" aria-hidden="true"></span>
-          <span>Abiturvorbereitung <span class="abi-schalter-plus">(+5&nbsp;&euro; pro Stunde)</span></span>
-        </label>
-
-        <div class="preise">
-          <div class="preis">
-            <h3>Basic</h3>
-            <div class="umfang">4 Stunden im Monat</div>
-            <div class="betrag"><span data-preis="basic-stunde">35</span>&nbsp;&euro;<span class="je">/ Stunde</span></div>
-            <div class="takt"><span data-preis="basic-monat">140</span>&nbsp;&euro; im Monat, monatlich kündbar</div>
-            <ul>
-              <li>Eine Stunde pro Woche</li>
-              <li>Feste Lehrkraft</li>
-              <li>Termine frei vereinbar</li>
-              <li>Für regelmäßige Unterstützung und kontinuierliche Begleitung im Schuljahr</li>
-            </ul>
-            <a class="btn btn-secondary" href="#buchen" data-paket="basic">Basic buchen</a>
-          </div>
-
-          <div class="preis preis--empfohlen">
-            <span class="preis-marke">Meine Empfehlung</span>
-            <h3>Intensiv</h3>
-            <div class="umfang">8 Stunden im Monat</div>
-            <div class="betrag"><span data-preis="intensiv-stunde">30</span>&nbsp;&euro;<span class="je">/ Stunde</span></div>
-            <div class="takt"><span data-preis="intensiv-monat">240</span>&nbsp;&euro; im Monat, monatlich kündbar</div>
-            <ul>
-              <li>Zwei Stunden pro Woche</li>
-              <li>Feste Lehrkraft</li>
-              <li>Termine frei vereinbar</li>
-              <li>Ideal, um größere Wissenslücken systematisch zu schließen und sich intensiv auf Prüfungen vorzubereiten</li>
-            </ul>
-            <a class="btn btn-primary" href="#buchen" data-paket="intensiv">Intensiv buchen</a>
-          </div>
-
-          <div class="preis">
-            <h3>Individuell</h3>
-            <div class="umfang">Dein eigener Plan</div>
-            <div class="betrag">auf Anfrage</div>
-            <div class="takt">nach Absprache</div>
-            <ul>
-              <li>Mehr als 8 Stunden im Monat</li>
-              <li>Gruppenunterricht mit Freunden</li>
-              <li>Intensivwochen vor einer Prüfung</li>
-              <li>Alles andere, was du brauchst</li>
-            </ul>
-            <a class="btn btn-secondary" href="#kontakt">Anfrage schreiben</a>
-          </div>
+        <div class="stufen">
+          <a class="stufe" href="nachhilfe-unterstufe.html#preise">
+            <span class="stufe-gross">5.–10. Klasse</span>
+            <span class="stufe-klein">Unterstufe</span>
+            <span class="stufe-preis">ab <b>28&nbsp;&euro;</b> pro Stunde</span>
+            <span class="stufe-pfeil">Tarife ansehen &rarr;</span>
+          </a>
+          <a class="stufe" href="nachhilfe-oberstufe.html#preise">
+            <span class="stufe-gross">11.–13. Klasse</span>
+            <span class="stufe-klein">Oberstufe</span>
+            <span class="stufe-preis">ab <b>30&nbsp;&euro;</b> pro Stunde</span>
+            <span class="stufe-pfeil">Tarife ansehen &rarr;</span>
+          </a>
+          <a class="stufe" href="nachhilfe-abitur.html#preise">
+            <span class="stufe-gross">Abitur</span>
+            <span class="stufe-klein">Abiturvorbereitung</span>
+            <span class="stufe-preis">ab <b>34&nbsp;&euro;</b> pro Stunde</span>
+            <span class="stufe-pfeil">Tarife ansehen &rarr;</span>
+          </a>
         </div>
+        <!--/STUFENWAHL-->
 
         <div class="probe-band">
           <div>
@@ -1111,7 +1100,7 @@
           </details>
           <details>
             <summary>Ist die Nachhilfe auch für die Abiturvorbereitung geeignet?</summary>
-            <p>Ja! Für die Abiturvorbereitung brauchst du eine Lehrkraft, die die Prüfungsformate und Anforderungen deines Bundeslands kennt. Deshalb kommen 5&nbsp;&euro; pro Stunde dazu: Basic kostet dann 160&nbsp;&euro;, Intensiv 280&nbsp;&euro; im Monat.</p>
+            <p>Ja! Für die Abiturvorbereitung brauchst du eine Lehrkraft, die die Prüfungsformate und Anforderungen deines Bundeslands kennt. Deshalb kostet die Abiturvorbereitung im Basic-Tarif 39&nbsp;&euro; pro Stunde (156&nbsp;&euro; im Monat), im Intensiv-Tarif 34&nbsp;&euro; pro Stunde (272&nbsp;&euro; im Monat).</p>
           </details>
           <details>
             <summary>Wie erfolgt die Bezahlung?</summary>
@@ -1138,6 +1127,22 @@
           <form id="buchen-form" method="post" action="https://kurs.alexsmathguides.de/nachhilfe/buchen">
             <p id="buchen-fehler" class="buchen-fehler" role="alert" hidden></p>
 
+            <fieldset class="paket-wahl" id="stufe-wahl">
+              <legend>Klassenstufe</legend>
+              <label class="paket-option">
+                <input type="radio" name="stufe" value="unter" required>
+                <span><b>5.–10. Klasse</b><small>Unterstufe</small></span>
+              </label>
+              <label class="paket-option">
+                <input type="radio" name="stufe" value="ober">
+                <span><b>11.–13. Klasse</b><small>Oberstufe</small></span>
+              </label>
+              <label class="paket-option">
+                <input type="radio" name="stufe" value="abi">
+                <span><b>Abitur</b><small>Abiturvorbereitung</small></span>
+              </label>
+            </fieldset>
+
             <fieldset class="paket-wahl">
               <legend>Was möchtest du buchen?</legend>
               <label class="paket-option">
@@ -1146,20 +1151,16 @@
               </label>
               <label class="paket-option">
                 <input type="radio" name="paket" value="basic" checked>
-                <span><b>Basic</b><small>4 Stunden im Monat, <span data-preis="basic-monat">140</span>&nbsp;&euro; monatlich</small></span>
+                <span><b>Basic</b><small>4 Stunden im Monat, <span data-preis="basic-monat">ab 132</span>&nbsp;&euro; monatlich</small></span>
               </label>
               <label class="paket-option">
                 <input type="radio" name="paket" value="intensiv">
-                <span><b>Intensiv</b><small>8 Stunden im Monat, <span data-preis="intensiv-monat">240</span>&nbsp;&euro; monatlich</small></span>
+                <span><b>Intensiv</b><small>8 Stunden im Monat, <span data-preis="intensiv-monat">ab 224</span>&nbsp;&euro; monatlich</small></span>
               </label>
             </fieldset>
 
-            <label class="abi-zeile" id="abi-zeile">
-              <input type="checkbox" name="abitur" value="1" id="abi-form">
-              <span>Abiturvorbereitung (+5&nbsp;&euro; pro Stunde)</span>
-            </label>
 
-            <div class="buchen-raster">
+            <div class="buchen-raster" style="margin-top:8px;">
               <div class="cf-group">
                 <label for="b-schueler">Name der Schülerin / des Schülers <span class="pflicht">*</span></label>
                 <input type="text" id="b-schueler" name="schueler" maxlength="100" required autocomplete="name">
@@ -1526,16 +1527,23 @@
     // server/lib/nachhilfeTarife.js passen.
     (function () {
       var PREISE = {
-        basic:    { stunde: 35, monat: 140, abiStunde: 40, abiMonat: 160 },
-        intensiv: { stunde: 30, monat: 240, abiStunde: 35, abiMonat: 280 }
+        unter: { basic: { stunde: 33, monat: 132 }, intensiv: { stunde: 28, monat: 224 } },
+        ober:  { basic: { stunde: 35, monat: 140 }, intensiv: { stunde: 30, monat: 240 } },
+        abi:   { basic: { stunde: 39, monat: 156 }, intensiv: { stunde: 34, monat: 272 } }
       };
+      var NAMEN = { unter: '5.–10. Klasse', ober: 'Oberstufe', abi: 'Abiturvorbereitung' };
+      var KLASSEN = { unter: ['5', '6', '7', '8', '9', '10'], ober: ['11', '12', '13', 'Berufsschule', 'Studium'], abi: ['11', '12', '13'] };
       var form = document.getElementById('buchen-form');
       if (!form) return;
-      var schalter = document.getElementById('abi-schalter');
-      var abiForm = document.getElementById('abi-form');
-      var abiZeile = document.getElementById('abi-zeile');
       var summe = document.getElementById('buchen-summe');
       var fehler = document.getElementById('buchen-fehler');
+      // Auf den Stufenseiten steht die Stufe fest (body data-stufe), die Auswahl entfaellt.
+      var feste = document.body.getAttribute('data-stufe');
+      if (feste) {
+        var fr = form.querySelector('input[name="stufe"][value="' + feste + '"]');
+        if (fr) fr.checked = true;
+        document.getElementById('stufe-wahl').hidden = true;
+      }
 
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         form.action = 'http://localhost:3999/nachhilfe/buchen';
@@ -1545,31 +1553,45 @@
         var r = form.querySelector('input[name="paket"]:checked');
         return r ? r.value : 'basic';
       }
+      function stufe() {
+        var r = form.querySelector('input[name="stufe"]:checked');
+        return r ? r.value : null;
+      }
+
+      // Klassen passend zur Stufe anbieten
+      var klasse = document.getElementById('b-klasse');
+      function klassenFiltern(st) {
+        Array.prototype.forEach.call(klasse.options, function (o) {
+          if (!o.value) return;
+          var passt = !st || KLASSEN[st].indexOf(o.value) >= 0;
+          o.hidden = !passt; o.disabled = !passt;
+          if (!passt && o.selected) klasse.value = '';
+        });
+      }
 
       function zeigen() {
-        var abi = abiForm.checked;
-        Object.keys(PREISE).forEach(function (k) {
-          var p = PREISE[k];
+        var st = stufe();
+        ['basic', 'intensiv'].forEach(function (k) {
+          var p = st ? PREISE[st][k] : null;
           document.querySelectorAll('[data-preis="' + k + '-stunde"]').forEach(function (el) {
-            el.textContent = abi ? p.abiStunde : p.stunde;
+            el.textContent = p ? p.stunde : 'ab ' + PREISE.unter[k].stunde;
           });
           document.querySelectorAll('[data-preis="' + k + '-monat"]').forEach(function (el) {
-            el.textContent = abi ? p.abiMonat : p.monat;
+            el.textContent = p ? p.monat : 'ab ' + PREISE.unter[k].monat;
           });
         });
+        klassenFiltern(st);
         var pk = paket();
-        abiZeile.hidden = pk === 'probestunde';
         if (pk === 'probestunde') {
           summe.textContent = 'Probestunde, 45 Minuten: einmalig 19 €';
+        } else if (!st) {
+          summe.textContent = 'Bitte wähle oben die Klassenstufe.';
         } else {
-          var p = PREISE[pk];
-          summe.textContent = (pk === 'basic' ? 'Basic' : 'Intensiv') + (abi ? ' mit Abiturvorbereitung' : '') +
-            ': ' + (abi ? p.abiMonat : p.monat) + ' € im Monat, monatlich kündbar';
+          summe.textContent = (pk === 'basic' ? 'Basic' : 'Intensiv') + ', ' + NAMEN[st] +
+            ': ' + PREISE[st][pk].monat + ' € im Monat, monatlich kündbar';
         }
       }
 
-      schalter.addEventListener('change', function () { abiForm.checked = schalter.checked; zeigen(); });
-      abiForm.addEventListener('change', function () { schalter.checked = abiForm.checked; zeigen(); });
       form.addEventListener('change', zeigen);
 
       // Knoepfe "Basic buchen", "Probestunde buchen" waehlen das Paket schon vor.
@@ -1593,7 +1615,7 @@
       var MELDUNGEN = {
         angaben: 'Bitte fülle alle Pflichtfelder aus.',
         zustimmung: 'Bitte bestätige noch den Haken zu AGB und Unterrichtsbeginn.',
-        tarif: 'Bitte wähle einen Tarif aus.',
+        tarif: 'Bitte wähle einen Tarif und die Klassenstufe aus.',
         technik: 'Da ist technisch etwas schiefgegangen. Versuch es bitte gleich noch einmal oder schreib mir per WhatsApp.'
       };
       var f = new URLSearchParams(location.search).get('fehler');
