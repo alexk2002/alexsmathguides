@@ -662,6 +662,13 @@
     .stufe-zurueck a { color: var(--primary); font-weight: 600; }
     @media (max-width: 920px) { .stufen { grid-template-columns: 1fr; } .stufe { padding: 22px 22px; } }
 
+    /* ── Ablauf, Fragen und Buchen mittig (21.12.2026) ── */
+    #ablauf .container, #fragen .container, #buchen .container { max-width: 840px; text-align: center; }
+    #ablauf .ablauf, #fragen .faq, #buchen .buchen-box, #ablauf h3, #ablauf p:not(.ablauf-garantie) { text-align: left; }
+    #fragen .faq, #buchen .buchen-box { margin-left: auto; margin-right: auto; }
+    #buchen .container > p, #ablauf .ablauf-garantie, #buchen .preis-hinweis { margin-left: auto !important; margin-right: auto !important; }
+    #ablauf .ablauf { max-width: 620px; margin-left: auto; margin-right: auto; }
+
     /* ── Umbau 24.11.2026 ── */
     .hero-lead { font-size: 18px; color: var(--muted); line-height: 1.6; margin: 0 0 14px; max-width: 54ch; }
     .hero-faecher { font-weight: 700; margin: 0 0 18px; }
@@ -942,7 +949,7 @@
     <section class="section" id="leistungen" style="background: var(--surface);">
       <div class="container">
         <span class="eyebrow">In jedem Tarif</span>
-        <h2>Individuelle Betreuung statt Unterricht von der Stange.</h2>
+        <h2>Individuelle Betreuung, in deinem Tempo.</h2>
 
         <div class="leistungen">
           <div class="leistung">
