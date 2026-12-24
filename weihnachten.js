@@ -42,4 +42,32 @@
       '<rect x="1" y="24" width="32" height="8" rx="4" fill="#fff" stroke="#e3e9f1" stroke-width="1"/>';
     logo.appendChild(m);
   }
+
+  // Gutschein-Kaesten auf Kurs- und Skripteseite
+  function euro(x) { return x.toFixed(2).replace('.', ',').replace(',00', '') + '\u00a0\u20ac'; }
+  function gutschein(zeile) {
+    var d = document.createElement('div');
+    d.className = 'xm-gutschein';
+    d.innerHTML = '<div class="xm-g-kopf">Weihnachtsaktion bis 26.12.</div>' +
+      '<div class="xm-g-haupt">24&nbsp;% Rabatt mit dem Code <span class="xm-code">XMAS24</span></div>' +
+      '<div class="xm-g-zeile">' + zeile + '</div>';
+    return d;
+  }
+  function davor(sel, el) { var z = document.querySelector(sel); if (z) z.parentNode.insertBefore(el, z); }
+  function danach(sel, el) { var z = document.querySelector(sel); if (z) z.parentNode.insertBefore(el, z.nextSibling); }
+
+  function kaesten() {
+    if (/abitur-kurs/.test(location.pathname)) {
+      var kp = document.querySelector('data.kp');
+      var preis = kp ? parseFloat(kp.getAttribute('value')) : 79;
+      var z = 'Kurs für <s>' + euro(preis) + '</s> <b>' + euro(Math.round(preis * 76) / 100) + '</b>. Code einfach an der Kasse eingeben.';
+      davor('.hero .hero-kauf', gutschein(z));
+      danach('#preis .form-card-voll .price', gutschein(z));
+    } else if (aufSkripte) {
+      var z2 = 'Einzelnes Skript <s>10&nbsp;€</s> <b>7,60&nbsp;€</b>, Oberstufen-Paket <s>25&nbsp;€</s> <b>19&nbsp;€</b>. Code an der Kasse eingeben.';
+      davor('.sk-hero .btn-primary', gutschein(z2));
+      danach('#kasse-form h2', gutschein(z2));
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kaesten); else kaesten();
 })();
