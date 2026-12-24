@@ -1,0 +1,22 @@
+/* ── Weihnachtsaktion XMAS24 (weihnachten.js setzt .weihnacht bis 26.12.2026, danach wirkt nichts davon) ── */
+.weihnacht .xm-leiste { position: relative; overflow: hidden; background: linear-gradient(90deg, #0b2a4a, #12385f 50%, #0b2a4a); }
+.weihnacht .xm-leiste > * { position: relative; z-index: 1; }
+.weihnacht .xm-leiste::before { content: ""; position: absolute; inset: -40px 0 0; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(2px 2px at 20px 10px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 75px 30px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 130px 18px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 190px 40px, #fff 50%, transparent 51%);
+  background-size: 220px 50px; animation: xm-schnee 6s linear infinite; }
+.weihnacht .xm-code { display: inline-block; font-weight: 800; color: #0b2a4a; background: #fff; border: 2px dashed #d6283b; border-radius: 6px; padding: 0 7px; letter-spacing: .06em; }
+.weihnacht .xm-leiste a { background: #d6283b; color: #fff; }
+@keyframes xm-schnee { from { background-position: 0 0; } to { background-position: 0 50px; } }
+
+.weihnacht .site-header .brand { position: relative; }
+.weihnacht .xm-muetze { position: absolute; left: -6px; top: -9px; width: 28px; height: auto; transform: rotate(-18deg); pointer-events: none; }
+@media (max-width: 760px) { .weihnacht .xm-muetze { width: 22px; left: -5px; top: -7px; } }
+
+.weihnacht .hero, .weihnacht .lp-hero, .weihnacht .sk-hero { position: relative; }
+.weihnacht .hero::after, .weihnacht .lp-hero::after, .weihnacht .sk-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(3px 3px at 30px 40px, #c9d8ea 50%, transparent 51%), radial-gradient(2px 2px at 140px 120px, #c9d8ea 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 250px 60px, #c9d8ea 50%, transparent 51%), radial-gradient(2px 2px at 330px 170px, #c9d8ea 50%, transparent 51%);
+  background-size: 380px 220px; animation: xm-flocken 14s linear infinite; }
+@keyframes xm-flocken { from { background-position: 0 0; } to { background-position: 40px 220px; } }
+@media (prefers-reduced-motion: reduce) { .weihnacht .xm-leiste::before, .weihnacht .hero::after, .weihnacht .lp-hero::after, .weihnacht .sk-hero::after { animation: none; } }
